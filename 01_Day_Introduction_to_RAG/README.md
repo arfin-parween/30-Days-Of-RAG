@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 1 · Introduction to RAG
 
-[🏠 Home](../README.md) · Day 2 →
+[🏠 Home](../README.md) · [Day 2 →](../02_Day_Tokens_Context_Windows_and_Prompting/README.md)
 
 </div>
 
@@ -208,13 +208,13 @@ Share your solutions in [`community-solutions/day-01/<your-username>/`](../commu
 - Pasting a whole document works for small files but doesn't scale.
 - Your first RAG used keyword overlap. It breaks on synonyms, which is the problem Day 3 solves.
 
-🎉 **Congratulations!** You've finished Day 1. You're 1 step closer to building production RAG systems.
+🎉 **Congratulations!** You've finished Day 1. Tomorrow: why "paste everything" breaks down, in numbers (tokens and context windows).
 
 ---
 
 <div align="center">
 
-[🏠 Home](../README.md) · Day 2 (coming soon) →
+[🏠 Home](../README.md) · [Day 2 →](../02_Day_Tokens_Context_Windows_and_Prompting/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 

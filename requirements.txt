@@ -2,3 +2,4 @@
 # Later days add their own packages and list them in their README.
 openai>=1.40
 python-dotenv>=1.0
+tiktoken>=0.7

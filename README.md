@@ -49,7 +49,7 @@ You do not need a machine learning background.
 |:---:|-------|:------:|
 | | **Week 1: Foundations (no frameworks)** | |
 | 01 | [Introduction to RAG](01_Day_Introduction_to_RAG/README.md) | ✅ |
-| 02 | Tokens, Context Windows and Prompting | 🔜 |
+| 02 | [Tokens, Context Windows and Prompting](02_Day_Tokens_Context_Windows_and_Prompting/README.md) | ✅ |
 | 03 | Embeddings and Similarity Search | 🔜 |
 | 04 | Your First RAG in 50 Lines | 🔜 |
 | 05 | Loading Documents (PDF, HTML, Markdown) | 🔜 |
@@ -89,6 +89,7 @@ You do not need a machine learning background.
 ```
 30-Days-Of-RAG/
 ├── 01_Day_Introduction_to_RAG/   # one folder per day: README + code
+├── 02_Day_Tokens_Context_Windows_and_Prompting/
 ├── data/                         # sample documents used across the course
 ├── community-solutions/          # your exercise solutions, by day
 ├── translations/                 # the course in other languages
