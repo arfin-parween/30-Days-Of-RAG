@@ -1,0 +1,61 @@
+# Contributing to 30 Days of RAG
+
+Thanks for helping. This course is meant to be built by its learners, and every fix, translation and solution makes it better for the next person.
+
+## Ways to contribute
+
+### 1. Share your exercise solutions
+
+Put your solution in its own folder named after your GitHub username:
+
+```
+community-solutions/
+└── day-01/
+    └── your-github-username/
+        ├── README.md      # what you did, what you learned (a few lines is fine)
+        └── solution.py
+```
+
+Rules:
+- Only edit files inside your own folder.
+- Do not commit API keys or `.env` files.
+- Keep it runnable: list any extra packages in your README.
+
+### 2. Translate a day
+
+1. Check [open translation issues](https://github.com/arfin-parween/30-Days-Of-RAG/issues?q=is%3Aissue+label%3Atranslation) so two people don't translate the same day. If there is none, open one with the **Translation** template.
+2. Put the translation in `translations/<language-code>/<day-folder>/README.md`, for example `translations/hi/01_Day_Introduction_to_RAG/README.md`. Use [ISO 639-1 codes](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes).
+3. Translate the text, not the code. Code comments may be translated.
+4. Link back to the English version at the top.
+
+### 3. Fix something
+
+Typos, broken links, outdated APIs and code that doesn't run are all good pull requests. For small fixes, open the PR directly. For bigger changes (rewriting a section, adding a new topic), open an issue first so we can agree on the approach.
+
+## Pull request checklist
+
+- [ ] One topic per PR
+- [ ] Code runs with the versions in `requirements.txt`
+- [ ] No secrets, large binaries or generated files
+- [ ] Links checked
+
+## Writing style for lessons
+
+- Short sentences, plain words. Many readers are not native English speakers.
+- Explain *why* before *how*.
+- Every code block should run as shown.
+- Prefer free, local options (Ollama) and keep paid services optional.
+
+## Getting recognized
+
+All contributors are added to the README through the [all-contributors](https://allcontributors.org) bot. After your PR is merged, comment:
+
+```
+@all-contributors please add @your-username for content
+```
+
+Contribution types: `content`, `translation`, `code`, `bug`, `ideas`, `review`.
+
+## Code of conduct
+
+By taking part you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).

@@ -1,0 +1,133 @@
+<div align="center">
+
+# 30 Days of RAG
+
+**Learn Retrieval-Augmented Generation (RAG) from basics to production in 30 days.**
+Hands-on, framework-agnostic, and runs on your laptop for free.
+
+[![GitHub stars](https://img.shields.io/github/stars/arfin-parween/30-Days-Of-RAG?style=social)](https://github.com/arfin-parween/30-Days-Of-RAG/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/arfin-parween/30-Days-Of-RAG?style=social)](https://github.com/arfin-parween/30-Days-Of-RAG/network/members)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
+
+⭐ **Star this repo to keep track of your progress, and share it with someone learning AI.**
+
+</div>
+
+---
+
+## Why this course?
+
+Most RAG tutorials give you 30 unrelated notebooks and a LangChain import on line one. This one is different:
+
+- **One project, 30 days.** You build a single app, **Ask My Docs**, on Day 1 and improve it every day. By Day 30 it is deployed and you can show it off.
+- **Build it by hand first.** Week 1 uses plain Python and an LLM. Frameworks show up in Week 4, once you know what they do under the hood.
+- **Measure everything.** From Day 6 on, every change is checked against a small evaluation set. You will know whether a trick helped instead of guessing.
+- **Free to run.** Every lesson works with [Ollama](https://ollama.com) on your own machine, or with any free OpenAI-compatible API.
+- **Basics to advanced.** Embeddings, chunking, vector databases, hybrid search, rerankers, evaluation, GraphRAG, agentic RAG, security and deployment.
+
+## Who is this for?
+
+- Developers who know basic Python and want to build real LLM apps
+- Students preparing for AI engineering roles
+- Anyone who has used ChatGPT and wondered how "chat with your PDF" actually works
+
+You do not need a machine learning background.
+
+## How to use this repo
+
+1. **Star** ⭐ and **fork** the repo.
+2. Follow the [setup steps in Day 1](01_Day_Introduction_to_RAG/README.md#setup).
+3. Do one day at a time. Each day takes about 1 to 2 hours.
+4. Do the exercises, then share your solution in [`community-solutions/`](community-solutions/README.md).
+5. Stuck? Ask in [Discussions](https://github.com/arfin-parween/30-Days-Of-RAG/discussions).
+
+## Course outline
+
+| Day | Topic | Status |
+|:---:|-------|:------:|
+| | **Week 1: Foundations (no frameworks)** | |
+| 01 | [Introduction to RAG](01_Day_Introduction_to_RAG/README.md) | ✅ |
+| 02 | Tokens, Context Windows and Prompting | 🔜 |
+| 03 | Embeddings and Similarity Search | 🔜 |
+| 04 | Your First RAG in 50 Lines | 🔜 |
+| 05 | Loading Documents (PDF, HTML, Markdown) | 🔜 |
+| 06 | Chunking Strategies and Your First Eval Set | 🔜 |
+| 07 | Review: Ask My Docs v1 | 🔜 |
+| | **Week 2: Better Retrieval** | |
+| 08 | Vector Databases | 🔜 |
+| 09 | Metadata and Filtering | 🔜 |
+| 10 | Hybrid Search (BM25 + Vectors) | 🔜 |
+| 11 | Rerankers | 🔜 |
+| 12 | Query Rewriting, Multi-Query and HyDE | 🔜 |
+| 13 | Parent-Document and Contextual Retrieval | 🔜 |
+| 14 | Review: Comparing Retrieval Strategies | 🔜 |
+| | **Week 3: Generation and Evaluation** | |
+| 15 | Grounded Prompts and Saying "I Don't Know" | 🔜 |
+| 16 | Citations and Source Attribution | 🔜 |
+| 17 | Evaluating RAG (Metrics and LLM-as-Judge) | 🔜 |
+| 18 | Conversational RAG | 🔜 |
+| 19 | Structured Outputs and Tables | 🔜 |
+| 20 | Multimodal RAG | 🔜 |
+| 21 | Review: Ask My Docs v2 with a Scorecard | 🔜 |
+| | **Week 4: Advanced and Production** | |
+| 22 | RAG with LangChain and LlamaIndex | 🔜 |
+| 23 | GraphRAG and Knowledge Graphs | 🔜 |
+| 24 | Agentic RAG | 🔜 |
+| 25 | RAG over MCP | 🔜 |
+| 26 | Caching, Latency and Cost | 🔜 |
+| 27 | Observability and Tracing | 🔜 |
+| 28 | RAG Security: Prompt Injection and Access Control | 🔜 |
+| 29 | Deploying Your RAG App | 🔜 |
+| 30 | Capstone and What to Learn Next | 🔜 |
+
+✅ published · 🔜 coming soon. Watch the repo (**Watch → Custom → Releases**) to get notified when new days go live.
+
+## Repository structure
+
+```
+30-Days-Of-RAG/
+├── 01_Day_Introduction_to_RAG/   # one folder per day: README + code
+├── data/                         # sample documents used across the course
+├── community-solutions/          # your exercise solutions, by day
+├── translations/                 # the course in other languages
+├── requirements.txt
+└── .env.example                  # copy to .env and pick your LLM provider
+```
+
+## Contributing
+
+Contributions are welcome and appreciated. You can:
+
+- 🌍 **Translate** a day into your language
+- 💡 **Share** your exercise solutions
+- 🐛 **Fix** typos, broken links or code
+- 📝 **Suggest** a topic or a better explanation
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started. Look for issues labelled [`good first issue`](https://github.com/arfin-parween/30-Days-Of-RAG/labels/good%20first%20issue).
+
+## Contributors
+
+Thanks to everyone who has helped make this course better.
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+## Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=arfin-parween/30-Days-Of-RAG&type=Date)](https://star-history.com/#arfin-parween/30-Days-Of-RAG&Date)
+
+## License
+
+Code and content are released under the [MIT License](LICENSE).
+
+---
+
+<div align="center">
+
+If this course helped you, give it a ⭐. It helps other learners find it.
+
+[Start Day 1 →](01_Day_Introduction_to_RAG/README.md)
+
+</div>

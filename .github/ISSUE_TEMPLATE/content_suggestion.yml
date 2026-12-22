@@ -1,0 +1,16 @@
+name: 💡 Content suggestion
+description: A topic, a better explanation, or an exercise idea
+labels: ["enhancement"]
+body:
+  - type: input
+    id: day
+    attributes:
+      label: Which day? (or "new topic")
+      placeholder: "Day 06"
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your suggestion
+      description: What should change, and why would it help learners?
+    validations:
+      required: true

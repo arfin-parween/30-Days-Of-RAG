@@ -1,0 +1,11 @@
+{
+  "projectName": "30-Days-Of-RAG",
+  "projectOwner": "arfin-parween",
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "files": ["README.md"],
+  "imageSize": 80,
+  "commit": false,
+  "contributorsPerLine": 7,
+  "contributors": []
+}

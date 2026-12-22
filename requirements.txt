@@ -1,0 +1,4 @@
+# Week 1: everything needed for Days 1-7.
+# Later days add their own packages and list them in their README.
+openai>=1.40
+python-dotenv>=1.0

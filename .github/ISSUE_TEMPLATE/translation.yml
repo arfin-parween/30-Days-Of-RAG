@@ -1,0 +1,19 @@
+name: 🌍 Translation
+description: Claim a day to translate so no one else duplicates the work
+title: "[Translation] <language> - Day <NN>"
+labels: ["translation"]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language and ISO 639-1 code
+      placeholder: "Hindi (hi)"
+    validations:
+      required: true
+  - type: input
+    id: days
+    attributes:
+      label: Day(s) you will translate
+      placeholder: "Day 01, Day 02"
+    validations:
+      required: true
