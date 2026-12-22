@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 3 · Embeddings and Similarity Search
 
-[← Day 2](../02_Day_Tokens_Context_Windows_and_Prompting/README.md) · [🏠 Home](../README.md) · Day 4 →
+[← Day 2](../02_Day_Tokens_Context_Windows_and_Prompting/README.md) · [🏠 Home](../README.md) · [Day 4 →](../04_Day_Your_First_RAG_Pipeline/README.md)
 
 <img src="images/semantic_search.gif" alt="Animation: a question is embedded, lands next to the pet sentences in meaning space, and the three nearest sentences are picked as context" width="760">
 
@@ -253,7 +253,7 @@ Share your solutions in [`community-solutions/day-03/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 2](../02_Day_Tokens_Context_Windows_and_Prompting/README.md) · [🏠 Home](../README.md) · Day 4 (coming soon) →
+[← Day 2](../02_Day_Tokens_Context_Windows_and_Prompting/README.md) · [🏠 Home](../README.md) · [Day 4 →](../04_Day_Your_First_RAG_Pipeline/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-labelledby="t d">
+  <title id="t">Anatomy of a RAG pipeline in code</title>
+  <desc id="d">The core lines of 1_rag_in_50_lines.py, grouped into four parts: index (load, split, embed, runs once), retrieve (cosine similarity, top-k), augment (build the prompt) and generate (the LLM answers).</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 13.5px; fill: #efefef; white-space: pre; }
+    .kw { fill: #9887ef; }
+    .str { fill: #5fd4b8; }
+    .fn { fill: #7fb6f5; }
+    .lbl { font-size: 15px; font-weight: 700; fill: #191919; }
+    .sub { font-size: 13px; fill: #666666; }
+  </style>
+
+  <rect width="960" height="520" rx="20" fill="#ffffff" stroke="#e7e7e7"/>
+  <text x="24" y="38" font-size="17" font-weight="700" fill="#191919">Anatomy of 1_rag_in_50_lines.py</text>
+
+  <!-- code panel -->
+  <rect x="24" y="56" width="640" height="440" rx="14" fill="#191919"/>
+
+  <!-- group bars -->
+  <rect x="24" y="70"  width="6" height="96"  fill="#338ced"/>
+  <rect x="24" y="190" width="6" height="144" fill="#e76624"/>
+  <rect x="24" y="358" width="6" height="24"  fill="#e76624"/>
+  <rect x="24" y="382" width="6" height="48"  fill="#00a888"/>
+  <rect x="24" y="430" width="6" height="24"  fill="#d28e05"/>
+
+  <!-- code lines: baseline y = 86 + row*24 -->
+  <text x="46" y="86"  class="code">text = (REPO_ROOT / <tspan class="str">"data"</tspan> / <tspan class="str">"zentrova_handbook.md"</tspan>).read_text()</text>
+  <text x="46" y="110" class="code">chunks = [<tspan class="str">"## "</tspan> + b.strip() <tspan class="kw">for</tspan> b <tspan class="kw">in</tspan> text.split(<tspan class="str">"\n## "</tspan>)[1:]]</text>
+  <text x="46" y="134" class="code">matrix = <tspan class="fn">embed</tspan>(chunks)</text>
+  <text x="46" y="158" class="code">matrix = matrix / np.linalg.norm(matrix, axis=1, keepdims=True)</text>
+
+  <text x="46" y="206" class="code"><tspan class="kw">def</tspan> <tspan class="fn">retrieve</tspan>(question, k=2):</text>
+  <text x="46" y="230" class="code">    q = <tspan class="fn">embed</tspan>([question])[0]</text>
+  <text x="46" y="254" class="code">    q = q / np.linalg.norm(q)</text>
+  <text x="46" y="278" class="code">    scores = matrix @ q</text>
+  <text x="46" y="302" class="code">    top = np.argsort(scores)[::-1][:k]</text>
+  <text x="46" y="326" class="code">    <tspan class="kw">return</tspan> [(chunks[i], float(scores[i])) <tspan class="kw">for</tspan> i <tspan class="kw">in</tspan> top]</text>
+
+  <text x="46" y="350" class="code"><tspan class="kw">def</tspan> <tspan class="fn">answer</tspan>(question, k=2):</text>
+  <text x="46" y="374" class="code">    hits = <tspan class="fn">retrieve</tspan>(question, k)</text>
+  <text x="46" y="398" class="code">    context = <tspan class="str">"\n\n"</tspan>.join(chunk <tspan class="kw">for</tspan> chunk, _ <tspan class="kw">in</tspan> hits)</text>
+  <text x="46" y="422" class="code">    prompt = <tspan class="fn">build_rag_prompt</tspan>(context, question)</text>
+  <text x="46" y="446" class="code">    <tspan class="kw">return</tspan> <tspan class="fn">ask</tspan>(prompt, system=RAG_SYSTEM_PROMPT), hits</text>
+
+  <!-- labels -->
+  <rect x="690" y="86" width="14" height="14" rx="3" fill="#257de0"/>
+  <text x="712" y="98" class="lbl">INDEX</text>
+  <text x="712" y="120" class="sub">Runs once: load the document,</text>
+  <text x="712" y="138" class="sub">split it, embed every chunk</text>
+
+  <rect x="690" y="230" width="14" height="14" rx="3" fill="#f47230"/>
+  <text x="712" y="242" class="lbl">R · RETRIEVE</text>
+  <text x="712" y="264" class="sub">Embed the question, score every</text>
+  <text x="712" y="282" class="sub">chunk with one matrix multiply,</text>
+  <text x="712" y="300" class="sub">keep the top k</text>
+
+  <rect x="690" y="384" width="14" height="14" rx="3" fill="#00b894"/>
+  <text x="712" y="396" class="lbl">A · AUGMENT</text>
+  <text x="712" y="418" class="sub">Chunks + question → prompt (Day 2)</text>
+
+  <rect x="690" y="438" width="14" height="14" rx="3" fill="#f2a600"/>
+  <text x="712" y="450" class="lbl">G · GENERATE</text>
+  <text x="712" y="472" class="sub">The LLM answers from the context</text>
+</svg>
