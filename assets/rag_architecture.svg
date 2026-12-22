@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="500" viewBox="0 0 1100 500" role="img" aria-labelledby="t d">
+  <title id="t">Ask My Docs architecture</title>
+  <desc id="d">Indexing: documents are loaded, chunked, embedded and stored in a vector database. Querying: the question is embedded, similar chunks are searched, put into a prompt, and the LLM writes an answer with citations.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .lane { font-size: 15px; font-weight: 700; fill: #191919; letter-spacing: 0.5px; }
+    .lane-sub { font-size: 13px; fill: #666666; }
+    .name { font-size: 16px; font-weight: 650; fill: #191919; text-anchor: middle; }
+    .day { font-size: 12px; fill: #666666; text-anchor: middle; }
+    .idx { fill: #eef5fd; stroke: #257de0; stroke-width: 2; }
+    .qry { fill: #fef1ea; stroke: #f47230; stroke-width: 2; }
+    .llm { fill: #191919; }
+    .flow { stroke: #666666; stroke-width: 2; fill: none; marker-end: url(#a); }
+  </style>
+
+  <rect width="1100" height="500" rx="20" fill="#ffffff" stroke="#e7e7e7"/>
+
+  <!-- Lane 1: Indexing -->
+  <text x="40" y="58" class="lane">INDEXING</text>
+  <text x="128" y="58" class="lane-sub">runs once, and again when documents change</text>
+
+  <rect x="40"  y="82" width="140" height="70" rx="12" class="idx"/>
+  <text x="110" y="113" class="name">Documents</text><text x="110" y="134" class="day">PDF · HTML · MD</text>
+  <path d="M182,117 L214,117" class="flow"/>
+
+  <rect x="216" y="82" width="140" height="70" rx="12" class="idx"/>
+  <text x="286" y="113" class="name">Load</text><text x="286" y="134" class="day">Day 5</text>
+  <path d="M358,117 L390,117" class="flow"/>
+
+  <rect x="392" y="82" width="140" height="70" rx="12" class="idx"/>
+  <text x="462" y="113" class="name">Chunk</text><text x="462" y="134" class="day">Day 6</text>
+  <path d="M534,117 L566,117" class="flow"/>
+
+  <rect x="568" y="82" width="140" height="70" rx="12" class="idx"/>
+  <text x="638" y="113" class="name">Embed</text><text x="638" y="134" class="day">Day 3</text>
+  <path d="M710,117 L742,117" class="flow"/>
+
+  <rect x="744" y="82" width="140" height="70" rx="12" class="idx"/>
+  <text x="814" y="113" class="name">Vector DB</text><text x="814" y="134" class="day">Days 8–9</text>
+
+  <!-- Vector DB feeds Search -->
+  <path d="M814,154 L814,226 L462,226 L462,286" class="flow" stroke-dasharray="6 5"/>
+  <text x="826" y="200" class="lane-sub">stored vectors</text>
+
+  <!-- Lane 2: Querying -->
+  <text x="40" y="258" class="lane">QUERYING</text>
+  <text x="132" y="258" class="lane-sub">runs for every question</text>
+
+  <rect x="40"  y="290" width="140" height="70" rx="12" class="qry"/>
+  <text x="110" y="321" class="name">Question</text><text x="110" y="342" class="day">from the user</text>
+  <path d="M182,325 L214,325" class="flow"/>
+
+  <rect x="216" y="290" width="140" height="70" rx="12" class="qry"/>
+  <text x="286" y="321" class="name">Embed</text><text x="286" y="342" class="day">Day 3</text>
+  <path d="M358,325 L390,325" class="flow"/>
+
+  <rect x="392" y="290" width="140" height="70" rx="12" class="qry"/>
+  <text x="462" y="321" class="name">Search</text><text x="462" y="342" class="day">Days 10–13</text>
+  <path d="M534,325 L566,325" class="flow"/>
+
+  <rect x="568" y="290" width="140" height="70" rx="12" class="qry"/>
+  <text x="638" y="321" class="name">Prompt</text><text x="638" y="342" class="day">Days 2, 15</text>
+  <path d="M710,325 L742,325" class="flow"/>
+
+  <rect x="744" y="290" width="140" height="70" rx="12" class="llm"/>
+  <text x="814" y="321" class="name" fill="#ffffff" style="fill:#ffffff">LLM</text>
+  <text x="814" y="342" class="day" style="fill:#c2c2c2">Ollama · Groq · …</text>
+  <path d="M886,325 L918,325" class="flow"/>
+
+  <rect x="920" y="290" width="140" height="70" rx="12" class="qry"/>
+  <text x="990" y="321" class="name">Answer</text><text x="990" y="342" class="day">+ citations · Day 16</text>
+
+  <!-- Evaluate band -->
+  <rect x="40" y="392" width="1020" height="44" rx="12" fill="#f9f9f9" stroke="#e7e7e7"/>
+  <text x="550" y="420" text-anchor="middle" font-size="14" fill="#191919">
+    <tspan font-weight="700">Evaluate every change</tspan><tspan fill="#666666">  ·  eval set (Day 6), metrics &amp; LLM-as-judge (Day 17), tracing (Day 27)</tspan>
+  </text>
+
+  <text x="550" y="472" text-anchor="middle" font-size="13" fill="#666666">Ask My Docs: the app you build and improve across all 30 days</text>
+</svg>

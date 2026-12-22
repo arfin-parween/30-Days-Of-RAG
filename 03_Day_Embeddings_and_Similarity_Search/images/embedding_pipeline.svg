@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="210" viewBox="0 0 900 210" role="img" aria-labelledby="t d">
+  <title id="t">From text to embedding</title>
+  <desc id="d">A sentence goes into an embedding model, which outputs a vector of 384 numbers that captures its meaning.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .mono { font-family: ui-monospace, "SF Mono", Consolas, monospace; }
+    .cap { font-size: 13px; fill: #666666; text-anchor: middle; }
+    .flow { stroke: #666666; stroke-width: 2; fill: none; marker-end: url(#a); }
+  </style>
+
+  <rect width="900" height="210" rx="18" fill="#ffffff" stroke="#e7e7e7"/>
+
+  <!-- text -->
+  <rect x="32" y="62" width="250" height="70" rx="12" fill="#f9f9f9" stroke="#c2c2c2"/>
+  <text x="157" y="103" font-size="16" fill="#191919" text-anchor="middle">“Dogs are welcome in the office.”</text>
+  <text x="157" y="160" class="cap">Text (any length)</text>
+
+  <path d="M286,97 L326,97" class="flow"/>
+
+  <!-- model -->
+  <rect x="330" y="52" width="190" height="90" rx="14" fill="#257de0"/>
+  <text x="425" y="92" font-size="17" font-weight="700" fill="#ffffff" text-anchor="middle">Embedding model</text>
+  <text x="425" y="116" font-size="13" fill="#e6f0fd" text-anchor="middle">bge-small-en-v1.5</text>
+  <text x="425" y="160" class="cap">Learned from billions of sentences</text>
+
+  <path d="M524,97 L564,97" class="flow"/>
+
+  <!-- vector -->
+  <rect x="568" y="62" width="300" height="70" rx="12" fill="#eef5fd" stroke="#257de0" stroke-width="2"/>
+  <text x="718" y="103" font-size="15" fill="#0e3d7e" text-anchor="middle" class="mono">[-0.011, -0.032, 0.010, …]</text>
+  <text x="718" y="160" class="cap"><tspan font-weight="700" fill="#191919">384 numbers</tspan>, always the same length</text>
+
+  <text x="450" y="34" font-size="15" font-weight="700" fill="#191919" text-anchor="middle">Similar meaning → similar numbers</text>
+</svg>

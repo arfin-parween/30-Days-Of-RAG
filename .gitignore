@@ -14,6 +14,9 @@ chroma_db/
 *.index
 .cache/
 
+# Plots learners generate while doing the lessons
+**/code/my_*.png
+
 # Editors / OS
 .vscode/
 .idea/

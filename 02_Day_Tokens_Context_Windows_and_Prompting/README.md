@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 2 · Tokens, Context Windows and Prompting
 
-[← Day 1](../01_Day_Introduction_to_RAG/README.md) · [🏠 Home](../README.md) · Day 3 →
+[← Day 1](../01_Day_Introduction_to_RAG/README.md) · [🏠 Home](../README.md) · [Day 3 →](../03_Day_Embeddings_and_Similarity_Search/README.md)
 
 </div>
 
@@ -80,10 +80,9 @@ Why care? Because everything is measured in tokens:
 
 The **context window** is the maximum number of tokens a model can handle in one request. **Your prompt and the answer share it.**
 
-```
-|<---------------------- context window ---------------------->|
-| system prompt | retrieved context | question |    answer     |
-```
+<p align="center">
+  <img src="images/context_window.svg" alt="One context window holds the system prompt, retrieved context, question and answer" width="820">
+</p>
 
 Window sizes range from a few thousand tokens in small local models to a million or more in some hosted ones. From [`2_context_budget.py`](code/2_context_budget.py):
 
@@ -264,7 +263,7 @@ Share your solutions in [`community-solutions/day-02/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 1](../01_Day_Introduction_to_RAG/README.md) · [🏠 Home](../README.md) · Day 3 (coming soon) →
+[← Day 1](../01_Day_Introduction_to_RAG/README.md) · [🏠 Home](../README.md) · [Day 3 →](../03_Day_Embeddings_and_Similarity_Search/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 

@@ -65,6 +65,14 @@ flowchart LR
 
 The best part: you don't retrain the model. Update a document and the next answer uses the new version.
 
+### Where this course is going
+
+Today you'll build the simplest possible version of this pipeline. Over the next 29 days, every box gets upgraded:
+
+<p align="center">
+  <img src="../assets/rag_architecture.svg" alt="Ask My Docs architecture: indexing (load, chunk, embed, store) and querying (embed, search, prompt, LLM, answer with citations)" width="100%">
+</p>
+
 ## RAG vs fine-tuning vs long prompts
 
 | Approach | Good for | Weak at |

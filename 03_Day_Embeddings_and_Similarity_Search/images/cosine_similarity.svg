@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" role="img" aria-labelledby="t d">
+  <title id="t">Cosine similarity</title>
+  <desc id="d">Vectors for "kitten" and "cats" point in nearly the same direction, a small angle and high similarity. The vector for "expenses" points elsewhere, a large angle and lower similarity.</desc>
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00b894"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .lbl { font-size: 15px; font-weight: 600; fill: #191919; }
+    .note { font-size: 13px; fill: #666666; }
+    .mono { font-family: ui-monospace, "SF Mono", Consolas, monospace; }
+  </style>
+
+  <rect width="900" height="320" rx="18" fill="#ffffff" stroke="#e7e7e7"/>
+
+  <!-- axes -->
+  <line x1="70" y1="270" x2="440" y2="270" stroke="#c2c2c2" stroke-width="1.5"/>
+  <line x1="70" y1="270" x2="70" y2="40" stroke="#c2c2c2" stroke-width="1.5"/>
+
+  <!-- vectors from origin (70,270) -->
+  <line x1="70" y1="270" x2="330" y2="80" stroke="#257de0" stroke-width="3" marker-end="url(#b)"/>
+  <text x="338" y="76" class="lbl">“kitten”</text>
+  <line x1="70" y1="270" x2="360" y2="120" stroke="#00b894" stroke-width="3" marker-end="url(#g)"/>
+  <text x="368" y="124" class="lbl">“cats”</text>
+  <line x1="70" y1="270" x2="400" y2="250" stroke="#f47230" stroke-width="3" marker-end="url(#o)"/>
+  <text x="408" y="254" class="lbl">“expenses”</text>
+
+  <!-- angle arcs -->
+  <!-- kitten 36.2°, cats 27.3°, expenses 3.5° from the x axis -->
+  <path d="M166.8,199.1 A120,120 0 0 1 176.6,215.0" stroke="#191919" stroke-width="2" fill="none"/>
+  <text x="158" y="198" class="note" text-anchor="end">small angle</text>
+  <path d="M207.2,169.6 A170,170 0 0 1 239.7,259.6" stroke="#666666" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+  <text x="250" y="226" class="note">big angle</text>
+
+  <!-- right panel -->
+  <text x="500" y="70" font-size="18" font-weight="700" fill="#191919">Cosine similarity</text>
+  <text x="500" y="104" font-size="17" fill="#191919" class="mono">cos θ = (A · B) / (|A| × |B|)</text>
+  <text x="500" y="136" class="note">Measures the angle between two vectors, not their length.</text>
+
+  <!-- scale -->
+  <rect x="500" y="170" width="360" height="12" rx="6" fill="#e7e7e7"/>
+  <rect x="680" y="170" width="180" height="12" rx="6" fill="#257de0"/>
+  <text x="500" y="204" class="note">-1 opposite</text>
+  <text x="680" y="204" class="note" text-anchor="middle">0 unrelated</text>
+  <text x="860" y="204" class="note" text-anchor="end">1 same meaning</text>
+
+  <text x="500" y="242" class="lbl">Real scores from today's code:</text>
+  <text x="500" y="266" class="note">kitten ↔ cats <tspan font-weight="700" fill="#191919">0.58</tspan></text>
+  <text x="680" y="266" class="note">kitten ↔ expenses <tspan font-weight="700" fill="#191919">0.47</tspan></text>
+  <text x="500" y="290" class="note">Compare scores with each other; the ranking is what matters.</text>
+</svg>

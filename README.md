@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/banner.svg" alt="30 Days of RAG: learn RAG from basics to production" width="100%">
+
 # 30 Days of RAG
 
 **Learn Retrieval-Augmented Generation (RAG) from basics to production in 30 days.**
@@ -27,6 +29,19 @@ Most RAG tutorials give you 30 unrelated notebooks and a LangChain import on lin
 - **Free to run.** Every lesson works with [Ollama](https://ollama.com) on your own machine, or with any free OpenAI-compatible API.
 - **Basics to advanced.** Embeddings, chunking, vector databases, hybrid search, rerankers, evaluation, GraphRAG, agentic RAG, security and deployment.
 
+## What you'll build
+
+**Ask My Docs**: a question-answering app over your own documents. Every box below is a lesson, and the app grows a little every day.
+
+<p align="center">
+  <img src="assets/rag_architecture.svg" alt="Ask My Docs architecture: documents are loaded, chunked, embedded and stored; questions are embedded, matched, put into a prompt and answered by an LLM with citations" width="100%">
+</p>
+
+<p align="center">
+  <img src="03_Day_Embeddings_and_Similarity_Search/images/semantic_search.gif" alt="Animation of semantic search finding the nearest sentences to a question" width="640">
+  <br><sub>Semantic search from <a href="03_Day_Embeddings_and_Similarity_Search/README.md">Day 3</a>, drawn from real embeddings</sub>
+</p>
+
 ## Who is this for?
 
 - Developers who know basic Python and want to build real LLM apps
@@ -50,7 +65,7 @@ You do not need a machine learning background.
 | | **Week 1: Foundations (no frameworks)** | |
 | 01 | [Introduction to RAG](01_Day_Introduction_to_RAG/README.md) | ✅ |
 | 02 | [Tokens, Context Windows and Prompting](02_Day_Tokens_Context_Windows_and_Prompting/README.md) | ✅ |
-| 03 | Embeddings and Similarity Search | 🔜 |
+| 03 | [Embeddings and Similarity Search](03_Day_Embeddings_and_Similarity_Search/README.md) | ✅ |
 | 04 | Your First RAG in 50 Lines | 🔜 |
 | 05 | Loading Documents (PDF, HTML, Markdown) | 🔜 |
 | 06 | Chunking Strategies and Your First Eval Set | 🔜 |
@@ -90,6 +105,8 @@ You do not need a machine learning background.
 30-Days-Of-RAG/
 ├── 01_Day_Introduction_to_RAG/   # one folder per day: README + code
 ├── 02_Day_Tokens_Context_Windows_and_Prompting/
+├── 03_Day_Embeddings_and_Similarity_Search/
+├── assets/                       # banner, diagrams, scripts that generate the visuals
 ├── data/                         # sample documents used across the course
 ├── community-solutions/          # your exercise solutions, by day
 ├── translations/                 # the course in other languages
