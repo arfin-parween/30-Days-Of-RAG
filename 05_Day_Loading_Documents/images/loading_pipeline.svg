@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Loading documents: files are extracted, cleaned and turned into Documents with text and metadata</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a94a3"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="400" fill="#ffffff"/>
+
+  <text x="30" y="40" font-size="21" font-weight="700" fill="#1f2a37">From files to Documents</text>
+  <text x="30" y="64" font-size="14" fill="#5b6675">Every loader returns the same shape, so the rest of the pipeline never needs to know where the text came from.</text>
+
+  <!-- Sources -->
+  <g font-size="13" fill="#1f2a37">
+    <g transform="translate(30,100)">
+      <rect width="180" height="48" rx="8" fill="#f6f8fa" stroke="#d5dbe3"/>
+      <rect x="10" y="12" width="44" height="24" rx="4" fill="#257de0"/>
+      <text x="32" y="29" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">PDF</text>
+      <text x="64" y="22">Policies, reports</text>
+      <text x="64" y="38" fill="#5b6675" font-size="12">.pdf</text>
+    </g>
+    <g transform="translate(30,160)">
+      <rect width="180" height="48" rx="8" fill="#f6f8fa" stroke="#d5dbe3"/>
+      <rect x="10" y="12" width="44" height="24" rx="4" fill="#257de0"/>
+      <text x="32" y="29" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">HTML</text>
+      <text x="64" y="22">Saved web pages</text>
+      <text x="64" y="38" fill="#5b6675" font-size="12">.html .htm</text>
+    </g>
+    <g transform="translate(30,220)">
+      <rect width="180" height="48" rx="8" fill="#f6f8fa" stroke="#d5dbe3"/>
+      <rect x="10" y="12" width="44" height="24" rx="4" fill="#257de0"/>
+      <text x="32" y="29" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">URL</text>
+      <text x="64" y="22">Live web pages</text>
+      <text x="64" y="38" fill="#5b6675" font-size="12">https://…</text>
+    </g>
+    <g transform="translate(30,280)">
+      <rect width="180" height="48" rx="8" fill="#f6f8fa" stroke="#d5dbe3"/>
+      <rect x="10" y="12" width="44" height="24" rx="4" fill="#257de0"/>
+      <text x="32" y="29" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">MD</text>
+      <text x="64" y="22">Notes, docs</text>
+      <text x="64" y="38" fill="#5b6675" font-size="12">.md .txt</text>
+    </g>
+  </g>
+
+  <!-- arrows into the loader -->
+  <g stroke="#8a94a3" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+    <path d="M212,124 C236,124 236,190 256,200"/>
+    <path d="M212,184 C232,184 236,205 256,208"/>
+    <path d="M212,244 C232,244 236,222 256,218"/>
+    <path d="M212,304 C236,304 236,236 256,226"/>
+  </g>
+
+  <!-- 1 Extract -->
+  <g transform="translate(260,110)">
+    <rect width="200" height="220" rx="10" fill="#ffffff" stroke="#257de0" stroke-width="1.8"/>
+    <rect x="0" y="0" width="200" height="6" rx="3" fill="#257de0"/>
+    <text x="18" y="38" font-size="17" font-weight="700" fill="#1f2a37">1 · Extract</text>
+    <text x="18" y="60" font-size="12.5" fill="#5b6675">Get the text out of the file</text>
+    <g font-size="13" fill="#1f2a37">
+      <text x="18" y="98">PDF</text><text x="78" y="98" fill="#5b6675">pypdf</text>
+      <text x="18" y="128">HTML</text><text x="78" y="128" fill="#5b6675">BeautifulSoup</text>
+      <text x="18" y="158">URL</text><text x="78" y="158" fill="#5b6675">download + HTML</text>
+      <text x="18" y="188">MD</text><text x="78" y="188" fill="#5b6675">read the file</text>
+    </g>
+  </g>
+
+  <path d="M462,220 L494,220" stroke="#8a94a3" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 2 Clean -->
+  <g transform="translate(498,110)">
+    <rect width="210" height="220" rx="10" fill="#ffffff" stroke="#f47230" stroke-width="1.8"/>
+    <rect x="0" y="0" width="210" height="6" rx="3" fill="#f47230"/>
+    <text x="18" y="38" font-size="17" font-weight="700" fill="#1f2a37">2 · Clean</text>
+    <text x="18" y="60" font-size="12.5" fill="#5b6675">Remove what isn't content</text>
+    <g font-size="13" fill="#1f2a37">
+      <text x="18" y="98">✂ Headers and footers</text>
+      <text x="18" y="128">✂ Menus, cookies, scripts</text>
+      <text x="18" y="158">⇥ Join hyphen-ated words</text>
+      <text x="18" y="188"># Rebuild headings as ##</text>
+    </g>
+  </g>
+
+  <path d="M710,220 L742,220" stroke="#8a94a3" stroke-width="1.6" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- 3 Document -->
+  <g transform="translate(746,110)">
+    <rect width="226" height="220" rx="10" fill="#ffffff" stroke="#00b894" stroke-width="1.8"/>
+    <rect x="0" y="0" width="226" height="6" rx="3" fill="#00b894"/>
+    <text x="18" y="38" font-size="17" font-weight="700" fill="#1f2a37">3 · Document</text>
+    <text x="18" y="60" font-size="12.5" fill="#5b6675">Same shape for every source</text>
+    <g font-family="Consolas, 'SF Mono', Menlo, monospace" font-size="12" fill="#1f2a37">
+      <text x="18" y="94" font-weight="700">text</text>
+      <text x="18" y="112" fill="#5b6675">"## Hotels\nHotel costs…"</text>
+      <text x="18" y="142" font-weight="700">metadata</text>
+      <text x="18" y="160" fill="#5b6675">source: travel_policy.pdf</text>
+      <text x="18" y="178" fill="#5b6675">type:   pdf</text>
+      <text x="18" y="196" fill="#5b6675">title:  Travel Policy</text>
+      <text x="18" y="214" fill="#5b6675">pages:  3</text>
+    </g>
+  </g>
+
+  <!-- on to Day 6 -->
+  <path d="M859,334 L859,370" stroke="#8a94a3" stroke-width="1.6" stroke-dasharray="4 4" fill="none" marker-end="url(#arrow)"/>
+  <text x="846" y="362" font-size="13" fill="#5b6675" text-anchor="end">then split, embed and store (Day 6)</text>
+</svg>

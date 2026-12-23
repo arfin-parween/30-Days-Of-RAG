@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>The same part of the travel policy PDF before and after cleaning</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a94a3"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="500" fill="#ffffff"/>
+
+  <!-- ===================== BEFORE ===================== -->
+  <text x="30" y="38" font-size="19" font-weight="700" fill="#1f2a37">Before: what pypdf returns</text>
+  <text x="30" y="60" font-size="13.5" fill="#5b6675">The end of page 1 and the start of page 2 of zentrova_travel_policy.pdf</text>
+
+  <rect x="30" y="76" width="560" height="360" rx="10" fill="#f6f8fa" stroke="#d5dbe3"/>
+
+  <!-- highlights (drawn under the text) -->
+  <rect x="42" y="94" width="78" height="22" rx="4" fill="#dcebfb"/>            <!-- 3. Hotels -->
+  <rect x="42" y="166" width="370" height="22" rx="4" fill="#fde2d6"/>          <!-- footer -->
+  <rect x="42" y="226" width="300" height="22" rx="4" fill="#fde2d6"/>          <!-- header -->
+  <rect x="42" y="310" width="150" height="22" rx="4" fill="#dcebfb"/>          <!-- 4. Daily Allowance -->
+  <rect x="183" y="358" width="40" height="22" rx="4" fill="#fdecb3"/>          <!-- reim- -->
+  <rect x="42" y="382" width="54" height="22" rx="4" fill="#fdecb3"/>           <!-- bursed -->
+
+  <g font-family="Consolas, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#1f2a37">
+    <text x="48" y="110">3. Hotels</text>
+    <text x="48" y="134">Hotel costs are reimbursed up to 165 euros per…</text>
+    <text x="48" y="158">…night. In Berlin, London and Lisbon</text>
+    <text x="48" y="182">Page 1 of 3  |  Questions? travel@zentrova.example</text>
+    <text x="48" y="242">Zentrova Labs - Travel Policy - INTERNAL</text>
+    <text x="48" y="266">the limit is 190 euros per night. Private…</text>
+    <text x="48" y="290">allowed, because they are not covered by…</text>
+    <text x="48" y="326">4. Daily Allowance</text>
+    <text x="48" y="350">When travelling abroad, employees receive…</text>
+    <text x="48" y="374">allowance. They are reim-</text>
+    <text x="48" y="398">bursed separately, as described in the…</text>
+  </g>
+
+  <!-- page break -->
+  <line x1="42" y1="206" x2="578" y2="206" stroke="#8a94a3" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <rect x="250" y="197" width="120" height="18" fill="#f6f8fa"/>
+  <text x="310" y="210" font-size="11.5" fill="#5b6675" text-anchor="middle">page 1 │ page 2</text>
+
+  <!-- tags -->
+  <g font-size="12" font-weight="600" text-anchor="end">
+    <text x="578" y="110" fill="#1b5fae">just a line, not a heading</text>
+    <text x="578" y="182" fill="#b8481a">✂ footer</text>
+    <text x="578" y="242" fill="#b8481a">✂ header</text>
+    <text x="578" y="326" fill="#1b5fae">just a line, not a heading</text>
+    <text x="578" y="386" fill="#8a6200">split word</text>
+  </g>
+
+  <!-- arrow between panels -->
+  <path d="M598,256 L630,256" stroke="#8a94a3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- ===================== AFTER ===================== -->
+  <text x="640" y="38" font-size="19" font-weight="700" fill="#1f2a37">After: load_pdf(clean=True)</text>
+  <text x="640" y="60" font-size="13.5" fill="#5b6675">Ready to split into one chunk per section</text>
+
+  <rect x="640" y="76" width="530" height="360" rx="10" fill="#f6f8fa" stroke="#d5dbe3"/>
+
+  <rect x="652" y="94" width="78" height="22" rx="4" fill="#dcebfb"/>           <!-- ## Hotels -->
+  <rect x="652" y="250" width="160" height="22" rx="4" fill="#dcebfb"/>          <!-- ## Daily Allowance -->
+  <rect x="793" y="298" width="73" height="22" rx="4" fill="#fdecb3"/>           <!-- reimbursed -->
+  <!-- the Hotels chunk spans both pages -->
+  <rect x="646" y="90" width="5" height="128" rx="2" fill="#00b894"/>
+
+  <g font-family="Consolas, 'SF Mono', Menlo, monospace" font-size="12.5" fill="#1f2a37">
+    <text x="658" y="110">## Hotels</text>
+    <text x="658" y="134">Hotel costs are reimbursed up to 165 euros per…</text>
+    <text x="658" y="158">…night. In Berlin, London and Lisbon</text>
+    <text x="658" y="182">the limit is 190 euros per night. Private…</text>
+    <text x="658" y="206">allowed, because they are not covered by…</text>
+    <text x="658" y="266">## Daily Allowance</text>
+    <text x="658" y="290">When travelling abroad, employees receive…</text>
+    <text x="658" y="314">allowance. They are reimbursed separately…</text>
+  </g>
+
+  <g font-size="12" font-weight="600" text-anchor="end">
+    <text x="1158" y="110" fill="#1b5fae">a real heading</text>
+    <text x="1158" y="182" fill="#00795f">one section, pages 1-2</text>
+    <text x="1158" y="266" fill="#1b5fae">a real heading</text>
+    <text x="1158" y="314" fill="#8a6200">word joined</text>
+  </g>
+
+  <g font-size="13" fill="#1f2a37">
+    <text x="658" y="380" font-weight="700">Chunks: 3 noisy pages → 7 clean sections</text>
+    <text x="658" y="404" fill="#5b6675">"Hotel limit in Paris?" Raw: page 2, which only says 190.</text>
+    <text x="658" y="422" fill="#5b6675">Clean: the whole Hotels section, with 165 and 190.</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="12.5" fill="#1f2a37">
+    <rect x="30" y="460" width="14" height="14" rx="3" fill="#fde2d6"/><text x="50" y="472">removed: repeats on every page</text>
+    <rect x="270" y="460" width="14" height="14" rx="3" fill="#dcebfb"/><text x="290" y="472">numbered line → ## heading</text>
+    <rect x="490" y="460" width="14" height="14" rx="3" fill="#fdecb3"/><text x="510" y="472">hyphenated word joined</text>
+    <rect x="680" y="460" width="14" height="14" rx="3" fill="#00b894"/><text x="700" y="472">a section that crosses a page break stays one chunk</text>
+  </g>
+</svg>

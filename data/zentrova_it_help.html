@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>IT Help Centre | Zentrova Labs Intranet</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
+    nav, footer { background: #1d2733; color: #fff; padding: 12px 24px; }
+    nav a, footer a { color: #cfe3ff; margin-right: 16px; }
+    .layout { display: flex; gap: 32px; padding: 24px; }
+    main { flex: 3; }
+    aside { flex: 1; background: #f3f5f8; padding: 16px; border-radius: 8px; }
+    .cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; background: #fff3cd; padding: 12px 24px; }
+  </style>
+  <script>
+    window.analytics = window.analytics || [];
+    analytics.push({ event: "page_view", page: "it-help" });
+  </script>
+</head>
+<body>
+  <!-- Zentrova Labs is a fictional company created for the 30 Days of RAG course. -->
+  <nav>
+    <a href="/">Intranet home</a>
+    <a href="/handbook">Employee Handbook</a>
+    <a href="/it">IT Help Centre</a>
+    <a href="/travel">Travel</a>
+    <a href="/people">People directory</a>
+    <a href="/careers">Careers</a>
+    <a href="/login">Sign in</a>
+  </nav>
+
+  <div class="layout">
+    <main>
+      <article>
+        <h1>IT Help Centre</h1>
+        <p>Answers to the questions the IT desk hears most often. Can't find what you need? Open a ticket in the Helpdesk app.</p>
+
+        <h2>Resetting your password</h2>
+        <p>Reset your password yourself in the self-service portal called <strong>Keystone</strong>. Passwords must be at least 16 characters long and expire every 180 days. After 5 wrong attempts your account is locked for 30 minutes.</p>
+
+        <h2>Connecting to the VPN</h2>
+        <p>Use the VPN client called <strong>Tunnelo</strong> whenever you work on public Wi-Fi, such as in cafes, hotels or airports. The VPN is not required on your home network or in the office.</p>
+        <ul>
+          <li>Install Tunnelo from the Software Centre.</li>
+          <li>Sign in with your normal Zentrova account.</li>
+          <li>Choose the server closest to you: Lisbon, Berlin or Singapore.</li>
+        </ul>
+
+        <h2>Printing</h2>
+        <p>Each office has one shared printer, named <strong>Inkwell</strong>. In Lisbon it is on the 3rd floor next to the kitchen. Colour printing needs approval from your manager. Print jobs that are not collected are deleted after 24 hours.</p>
+
+        <h2>Reporting a phishing email</h2>
+        <p>If an email looks suspicious, do not click any links. Press the <strong>Report Phish</strong> button in your mail app instead. The security team replies within 4 working hours. Reporting a real phishing email earns you a badge in the "Lock the Lab" training.</p>
+
+        <h2>Guest Wi-Fi</h2>
+        <p>Visitors can use the network called <strong>Zentrova-Guest</strong>. The password changes every Monday and is shown on the screen at reception. Employees should never connect work laptops to the guest network.</p>
+      </article>
+    </main>
+
+    <aside>
+      <h3>Popular articles</h3>
+      <ul>
+        <li><a href="/it/new-laptop">How to request a new laptop</a></li>
+        <li><a href="/it/mfa">Setting up two-factor sign-in</a></li>
+        <li><a href="/it/shared-drives">Finding shared drives</a></li>
+        <li><a href="/it/meeting-rooms">Booking meeting rooms</a></li>
+      </ul>
+      <h3>IT desk hours</h3>
+      <p>Monday to Friday, 08:00 to 18:00.</p>
+    </aside>
+  </div>
+
+  <footer>
+    <a href="/privacy">Privacy</a>
+    <a href="/accessibility">Accessibility</a>
+    <a href="/contact">Contact</a>
+    <p>&copy; Zentrova Labs. All rights reserved. This intranet is for employees only.</p>
+  </footer>
+
+  <div class="cookie-banner" id="cookies">
+    We use cookies to improve your experience on the intranet. By continuing to browse you agree to our use of cookies.
+    <button onclick="document.getElementById('cookies').remove()">Accept all cookies</button>
+  </div>
+
+  <script>
+    document.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        analytics.push({ event: "link_click", href: link.href });
+      });
+    });
+  </script>
+</body>
+</html>

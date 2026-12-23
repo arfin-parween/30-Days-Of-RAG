@@ -6,3 +6,5 @@ tiktoken>=0.7
 numpy>=1.26
 fastembed>=0.4
 matplotlib>=3.8
+pypdf>=4.0
+beautifulsoup4>=4.12

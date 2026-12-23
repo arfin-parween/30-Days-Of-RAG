@@ -67,7 +67,7 @@ You do not need a machine learning background.
 | 02 | [Tokens, Context Windows and Prompting](02_Day_Tokens_Context_Windows_and_Prompting/README.md) | ✅ |
 | 03 | [Embeddings and Similarity Search](03_Day_Embeddings_and_Similarity_Search/README.md) | ✅ |
 | 04 | [Your First RAG Pipeline](04_Day_Your_First_RAG_Pipeline/README.md) | ✅ |
-| 05 | Loading Documents (PDF, HTML, Markdown) | 🔜 |
+| 05 | [Loading Documents (PDF, HTML, Markdown)](05_Day_Loading_Documents/README.md) | ✅ |
 | 06 | Chunking Strategies and Your First Eval Set | 🔜 |
 | 07 | Review: Ask My Docs v1 | 🔜 |
 | | **Week 2: Better Retrieval** | |
@@ -107,8 +107,9 @@ You do not need a machine learning background.
 ├── 02_Day_Tokens_Context_Windows_and_Prompting/
 ├── 03_Day_Embeddings_and_Similarity_Search/
 ├── 04_Day_Your_First_RAG_Pipeline/
+├── 05_Day_Loading_Documents/
 ├── assets/                       # banner, diagrams, scripts that generate the visuals
-├── data/                         # sample documents used across the course
+├── data/                         # sample documents (Markdown, PDF, HTML) used across the course
 ├── community-solutions/          # your exercise solutions, by day
 ├── translations/                 # the course in other languages
 ├── requirements.txt

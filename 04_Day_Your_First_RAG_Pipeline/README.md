@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 4 · Your First RAG Pipeline
 
-[← Day 3](../03_Day_Embeddings_and_Similarity_Search/README.md) · [🏠 Home](../README.md) · Day 5 →
+[← Day 3](../03_Day_Embeddings_and_Similarity_Search/README.md) · [🏠 Home](../README.md) · [Day 5 →](../05_Day_Loading_Documents/README.md)
 
 </div>
 
@@ -234,7 +234,7 @@ Share your solutions in [`community-solutions/day-04/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 3](../03_Day_Embeddings_and_Similarity_Search/README.md) · [🏠 Home](../README.md) · Day 5 (coming soon) →
+[← Day 3](../03_Day_Embeddings_and_Similarity_Search/README.md) · [🏠 Home](../README.md) · [Day 5: Loading Documents →](../05_Day_Loading_Documents/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 
