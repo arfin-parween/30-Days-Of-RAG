@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Segoe UI, system-ui, -apple-system, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" fill="#ffffff"/>
+  <text x="30" y="40" font-size="22" font-weight="700" fill="#1f2a37">Embeddings read separately. A reranker reads together.</text>
+
+  <!-- ===== Bi-encoder ===== -->
+  <text x="245" y="86" font-size="16" font-weight="700" fill="#1f2a37" text-anchor="middle">Bi-encoder (embedding model)</text>
+
+  <rect x="40" y="104" width="130" height="40" rx="6" fill="#eaf2fc" stroke="#257de0"/>
+  <text x="105" y="129" font-size="13" fill="#1f2a37" text-anchor="middle">question</text>
+  <rect x="40" y="184" width="130" height="40" rx="6" fill="#f4f6f9" stroke="#c9d0da"/>
+  <text x="105" y="209" font-size="13" fill="#1f2a37" text-anchor="middle">chunk</text>
+
+  <line x1="170" y1="124" x2="208" y2="124" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="170" y1="204" x2="208" y2="204" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="212" y="104" width="96" height="40" rx="6" fill="#1f2a37"/>
+  <text x="260" y="129" font-size="13" fill="#ffffff" text-anchor="middle">encoder</text>
+  <rect x="212" y="184" width="96" height="40" rx="6" fill="#1f2a37"/>
+  <text x="260" y="209" font-size="13" fill="#ffffff" text-anchor="middle">encoder</text>
+
+  <line x1="308" y1="124" x2="346" y2="124" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="308" y1="204" x2="346" y2="204" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+  <text x="372" y="129" font-size="13" fill="#1f2a37" text-anchor="middle">[0.1, …]</text>
+  <text x="372" y="209" font-size="13" fill="#1f2a37" text-anchor="middle">[0.3, …]</text>
+  <path d="M398,124 C416,124 416,164 430,164" fill="none" stroke="#5b6675" stroke-width="2"/>
+  <path d="M398,204 C416,204 416,164 430,164" fill="none" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+  <text x="436" y="160" font-size="13" fill="#1f2a37">cosine</text>
+  <text x="436" y="177" font-size="13" font-weight="700" fill="#1f2a37">0.54</text>
+
+  <text x="40" y="256" font-size="13" fill="#5b6675">✓ chunk vectors are computed once, ahead of time</text>
+  <text x="40" y="276" font-size="13" fill="#5b6675">✓ search millions of chunks in milliseconds</text>
+  <text x="40" y="296" font-size="13" fill="#5b6675">✗ question and chunk never "see" each other</text>
+
+  <!-- ===== Cross-encoder ===== -->
+  <text x="725" y="86" font-size="16" font-weight="700" fill="#1f2a37" text-anchor="middle">Cross-encoder (reranker)</text>
+
+  <rect x="520" y="138" width="170" height="52" rx="6" fill="#eaf2fc" stroke="#257de0"/>
+  <text x="605" y="160" font-size="13" fill="#1f2a37" text-anchor="middle">question</text>
+  <text x="605" y="179" font-size="13" fill="#1f2a37" text-anchor="middle">+ chunk</text>
+  <line x1="690" y1="164" x2="728" y2="164" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="732" y="144" width="96" height="40" rx="6" fill="#1f2a37"/>
+  <text x="780" y="169" font-size="13" fill="#ffffff" text-anchor="middle">encoder</text>
+  <line x1="828" y1="164" x2="866" y2="164" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+  <text x="872" y="160" font-size="13" fill="#1f2a37">score</text>
+  <text x="872" y="177" font-size="13" font-weight="700" fill="#1f2a37">−3.5</text>
+
+  <text x="520" y="256" font-size="13" fill="#5b6675">✓ every word of the question can attend to every</text>
+  <text x="520" y="274" font-size="13" fill="#5b6675">   word of the chunk: much more accurate</text>
+  <text x="520" y="296" font-size="13" fill="#5b6675">✗ runs again for every (question, chunk) pair</text>
+
+  <line x1="492" y1="70" x2="492" y2="306" stroke="#e6e9ee" stroke-width="2"/>
+
+  <!-- ===== Two-stage pipeline ===== -->
+  <text x="30" y="352" font-size="16" font-weight="700" fill="#1f2a37">So use both: two-stage retrieval</text>
+
+  <rect x="30" y="372" width="140" height="56" rx="8" fill="#f4f6f9" stroke="#c9d0da"/>
+  <text x="100" y="396" font-size="14" font-weight="700" fill="#1f2a37" text-anchor="middle">34 chunks</text>
+  <text x="100" y="415" font-size="12" fill="#5b6675" text-anchor="middle">(or 34 million)</text>
+  <line x1="170" y1="400" x2="212" y2="400" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="216" y="372" width="170" height="56" rx="8" fill="#eaf2fc" stroke="#257de0" stroke-width="2"/>
+  <text x="301" y="396" font-size="14" font-weight="700" fill="#1f2a37" text-anchor="middle">hybrid search</text>
+  <text x="301" y="415" font-size="12" fill="#5b6675" text-anchor="middle">fast, ~12 ms</text>
+  <line x1="386" y1="400" x2="428" y2="400" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="432" y="372" width="130" height="56" rx="8" fill="#f4f6f9" stroke="#c9d0da"/>
+  <text x="497" y="396" font-size="14" font-weight="700" fill="#1f2a37" text-anchor="middle">20 candidates</text>
+  <text x="497" y="415" font-size="12" fill="#5b6675" text-anchor="middle">recall matters here</text>
+  <line x1="562" y1="400" x2="604" y2="400" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="608" y="372" width="150" height="56" rx="8" fill="#fff1ea" stroke="#f47230" stroke-width="2"/>
+  <text x="683" y="396" font-size="14" font-weight="700" fill="#1f2a37" text-anchor="middle">reranker</text>
+  <text x="683" y="415" font-size="12" fill="#5b6675" text-anchor="middle">accurate, ~430 ms</text>
+  <line x1="758" y1="400" x2="800" y2="400" stroke="#5b6675" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="804" y="372" width="126" height="56" rx="8" fill="#e6f8f3" stroke="#00b894" stroke-width="2"/>
+  <text x="867" y="396" font-size="14" font-weight="700" fill="#1f2a37" text-anchor="middle">top 3</text>
+  <text x="867" y="415" font-size="12" fill="#5b6675" text-anchor="middle">to the LLM</text>
+
+  <text x="30" y="466" font-size="13" fill="#5b6675">Scores for "Is there a day with no meetings?" and the handbook chunk with Quiet Friday. Times measured on a laptop CPU.</text>
+</svg>
