@@ -1,0 +1,16 @@
+{"question": "What is Toggler?", "source": "zentrova_engineering_guide.md", "evidence": "managed in a tool called Toggler", "answer": ["feature flag"]}
+{"question": "What does Beacon do?", "source": "zentrova_engineering_guide.md", "evidence": "Alerts are sent by the incident tool, which is called Beacon", "answer": ["alert"]}
+{"question": "What is Atlas?", "source": "zentrova_engineering_guide.md", "evidence": "internal service catalogue, called Atlas", "answer": ["service catalogue", "service catalog"]}
+{"question": "What happens when Conveyor is red?", "source": "zentrova_engineering_guide.md", "evidence": "cannot be merged while Conveyor is red", "answer": ["cannot be merged", "can't be merged", "not be merged"]}
+{"question": "What does devbox setup do?", "source": "zentrova_engineering_guide.md", "evidence": "installs the right versions of every tool", "answer": ["install"]}
+{"question": "What does a branch name like zl-1423-fix-login mean?", "source": "zentrova_engineering_guide.md", "evidence": "Branch names start with the ticket number", "answer": ["ticket number"]}
+{"question": "What does Nit: mean in a review comment?", "source": "zentrova_engineering_guide.md", "evidence": "suggestions rather than requests should start with", "answer": ["optional", "suggestion"]}
+{"question": "What is a P2 incident?", "source": "zentrova_engineering_guide.md", "evidence": "P2 means that a feature is degraded", "answer": ["degraded"]}
+{"question": "What is Keystone?", "source": "zentrova_it_help.html", "evidence": "self-service portal called Keystone", "answer": ["password"]}
+{"question": "Where is Inkwell in Lisbon?", "source": "zentrova_it_help.html", "evidence": "In Lisbon it is on the 3rd floor next to the kitchen", "answer": ["3rd floor", "third floor"]}
+{"question": "When does the Zentrova-Guest password change?", "source": "zentrova_it_help.html", "evidence": "The password changes every Monday", "answer": ["Monday"]}
+{"question": "Where is the Report Phish button?", "source": "zentrova_it_help.html", "evidence": "button in your mail app", "answer": ["mail app", "email app"]}
+{"question": "What is a Duvet Day?", "source": "zentrova_handbook.md", "evidence": "a day off that can be taken without notice", "answer": ["day off"]}
+{"question": "What is Quiet Friday?", "source": "zentrova_handbook.md", "evidence": "no meetings may be scheduled", "answer": ["no meetings"]}
+{"question": "How many days do I have to submit in Ledgerly?", "source": "zentrova_handbook.md", "evidence": "submitted within 47 days of purchase", "answer": ["47"]}
+{"question": "What is itdesk@zentrova.example for?", "source": "zentrova_handbook.md", "evidence": "report it to the IT desk within 24 hours", "answer": ["lost", "stolen"]}
