@@ -81,7 +81,7 @@ You do not need a machine learning background.
 | | **Week 3: Generation and Evaluation** | |
 | 15 | [Grounded Prompts and Saying "I Don't Know"](15_Day_Grounded_Prompts_and_I_Dont_Know/README.md) | ✅ |
 | 16 | [Citations and Source Attribution](16_Day_Citations_and_Source_Attribution/README.md) | ✅ |
-| 17 | Evaluating RAG (Metrics and LLM-as-Judge) | 🔜 |
+| 17 | [Evaluating RAG (Metrics and LLM-as-Judge)](17_Day_Evaluating_RAG/README.md) | ✅ |
 | 18 | Conversational RAG | 🔜 |
 | 19 | Structured Outputs and Tables | 🔜 |
 | 20 | Multimodal RAG | 🔜 |
@@ -115,11 +115,12 @@ You do not need a machine learning background.
 ├── 14_Day_Review_Retrieval_Strategies/ # Week 2 scorecard: every retrieval technique, measured
 ├── 15_Day_Grounded_Prompts_and_I_Dont_Know/
 ├── 16_Day_Citations_and_Source_Attribution/
+├── 17_Day_Evaluating_RAG/
 ├── assets/                       # banner, diagrams, scripts that generate the visuals
 ├── data/                         # sample documents (Markdown, PDF, HTML) used across the course
 │   ├── archive/                  # an outdated policy, for the filtering lesson (Day 9)
 │   ├── metadata/                 # catalog.json: department, status and date per document
-│   └── eval/                     # eval sets: everyday, exact-term, messy, unanswerable questions; claims
+│   └── eval/                     # eval sets: everyday, exact-term, messy, unanswerable questions; claims; judged answers
 ├── community-solutions/          # your exercise solutions, by day
 ├── translations/                 # the course in other languages
 ├── requirements.txt

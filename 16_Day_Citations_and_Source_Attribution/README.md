@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 16 · Citations and Source Attribution
 
-[← Day 15](../15_Day_Grounded_Prompts_and_I_Dont_Know/README.md) · [🏠 Home](../README.md) · Day 17 →
+[← Day 15](../15_Day_Grounded_Prompts_and_I_Dont_Know/README.md) · [🏠 Home](../README.md) · [Day 17 →](../17_Day_Evaluating_RAG/README.md)
 
 </div>
 
@@ -295,7 +295,7 @@ Share your solutions in [`community-solutions/day-16/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 15](../15_Day_Grounded_Prompts_and_I_Dont_Know/README.md) · [🏠 Home](../README.md) · Day 17 (coming soon) →
+[← Day 15](../15_Day_Grounded_Prompts_and_I_Dont_Know/README.md) · [🏠 Home](../README.md) · [Day 17 →](../17_Day_Evaluating_RAG/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 
