@@ -68,7 +68,7 @@ You do not need a machine learning background.
 | 03 | [Embeddings and Similarity Search](03_Day_Embeddings_and_Similarity_Search/README.md) | ✅ |
 | 04 | [Your First RAG Pipeline](04_Day_Your_First_RAG_Pipeline/README.md) | ✅ |
 | 05 | [Loading Documents (PDF, HTML, Markdown)](05_Day_Loading_Documents/README.md) | ✅ |
-| 06 | Chunking Strategies and Your First Eval Set | 🔜 |
+| 06 | [Chunking Strategies and Your First Eval Set](06_Day_Chunking_and_Evaluation/README.md) | ✅ |
 | 07 | Review: Ask My Docs v1 | 🔜 |
 | | **Week 2: Better Retrieval** | |
 | 08 | Vector Databases | 🔜 |
@@ -108,8 +108,10 @@ You do not need a machine learning background.
 ├── 03_Day_Embeddings_and_Similarity_Search/
 ├── 04_Day_Your_First_RAG_Pipeline/
 ├── 05_Day_Loading_Documents/
+├── 06_Day_Chunking_and_Evaluation/
 ├── assets/                       # banner, diagrams, scripts that generate the visuals
 ├── data/                         # sample documents (Markdown, PDF, HTML) used across the course
+│   └── eval/                     # the evaluation set: questions + the text that answers them
 ├── community-solutions/          # your exercise solutions, by day
 ├── translations/                 # the course in other languages
 ├── requirements.txt

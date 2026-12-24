@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 5 · Loading Documents (PDF, HTML, Markdown)
 
-[← Day 4](../04_Day_Your_First_RAG_Pipeline/README.md) · [🏠 Home](../README.md) · Day 6 →
+[← Day 4](../04_Day_Your_First_RAG_Pipeline/README.md) · [🏠 Home](../README.md) · [Day 6 →](../06_Day_Chunking_and_Evaluation/README.md)
 
 </div>
 
@@ -132,6 +132,8 @@ When you load live pages, be polite: identify your client with a User-Agent, res
 | `zentrova_handbook.md` | Markdown | 580 | The handbook from Days 1-4 |
 | `zentrova_travel_policy.pdf` | PDF, 3 pages | 414 | Booking, hotels, daily allowance, approvals |
 | `zentrova_it_help.html` | Web page | 311 | Passwords, VPN, printing, phishing, guest Wi-Fi |
+
+(Day 6 adds a fourth document, `zentrova_engineering_guide.md`, so if you run today's code after Day 6 you'll see 4 documents and more chunks than shown below.)
 
 ```
 📚 Ask My Docs v0.5 · data · model: llama3.2
@@ -324,7 +326,7 @@ Share your solutions in [`community-solutions/day-05/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 4](../04_Day_Your_First_RAG_Pipeline/README.md) · [🏠 Home](../README.md) · Day 6 (coming soon) →
+[← Day 4](../04_Day_Your_First_RAG_Pipeline/README.md) · [🏠 Home](../README.md) · [Day 6: Chunking and Evaluation →](../06_Day_Chunking_and_Evaluation/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 

@@ -1,0 +1,33 @@
+{"question": "How many vacation days do I get per year?", "source": "zentrova_handbook.md", "evidence": "27 days of paid annual leave"}
+{"question": "Can I bring my cat to the office?", "source": "zentrova_handbook.md", "evidence": "Cats are not allowed"}
+{"question": "What's the deadline for submitting a receipt?", "source": "zentrova_handbook.md", "evidence": "within 47 days of purchase"}
+{"question": "How much money do I get for setting up my home office?", "source": "zentrova_handbook.md", "evidence": "home office allowance of 640 euros"}
+{"question": "What should I do if my laptop gets stolen?", "source": "zentrova_handbook.md", "evidence": "report it to the IT desk within 24 hours"}
+{"question": "How long can I work from another country?", "source": "zentrova_handbook.md", "evidence": "up to 34 days per calendar year"}
+{"question": "Is there a day with no meetings?", "source": "zentrova_handbook.md", "evidence": "no meetings may be scheduled"}
+{"question": "What is the hotel limit in Paris?", "source": "zentrova_travel_policy.pdf", "evidence": "up to 165 euros per night"}
+{"question": "How much can I spend on a hotel in London?", "source": "zentrova_travel_policy.pdf", "evidence": "the limit is 190 euros per night"}
+{"question": "How far in advance must I book a business trip?", "source": "zentrova_travel_policy.pdf", "evidence": "at least 14 days before departure"}
+{"question": "Can I fly premium economy on a long flight?", "source": "zentrova_travel_policy.pdf", "evidence": "premium economy may be booked"}
+{"question": "Who has to approve an expensive trip?", "source": "zentrova_travel_policy.pdf", "evidence": "approval from a Vice President"}
+{"question": "What number do I call if something goes wrong abroad?", "source": "zentrova_travel_policy.pdf", "evidence": "+351 555 0199"}
+{"question": "Can I stay in a holiday apartment on a business trip?", "source": "zentrova_travel_policy.pdf", "evidence": "Private rentals such as holiday apartments are not allowed"}
+{"question": "How often do I have to change my password?", "source": "zentrova_it_help.html", "evidence": "expire every 180 days"}
+{"question": "Which VPN app should I install?", "source": "zentrova_it_help.html", "evidence": "VPN client called Tunnelo"}
+{"question": "Where is the printer in the Lisbon office?", "source": "zentrova_it_help.html", "evidence": "on the 3rd floor next to the kitchen"}
+{"question": "What do I do with a suspicious email?", "source": "zentrova_it_help.html", "evidence": "Report Phish button"}
+{"question": "What's the guest Wi-Fi password?", "source": "zentrova_it_help.html", "evidence": "shown on the screen at reception"}
+{"question": "How many approvals does a pull request for a production service need?", "source": "zentrova_engineering_guide.md", "evidence": "needs two approvals"}
+{"question": "How quickly should reviewers respond to a pull request?", "source": "zentrova_engineering_guide.md", "evidence": "respond within one working day"}
+{"question": "What happens to a test that keeps failing randomly?", "source": "zentrova_engineering_guide.md", "evidence": "moved to quarantine automatically"}
+{"question": "Can I deploy to production on a Friday?", "source": "zentrova_engineering_guide.md", "evidence": "from Monday to Thursday"}
+{"question": "What's the latest time of day I can deploy?", "source": "zentrova_engineering_guide.md", "evidence": "after 15:00 Lisbon time are not allowed"}
+{"question": "When do I have to remove a feature flag?", "source": "zentrova_engineering_guide.md", "evidence": "removed from the code within 60 days"}
+{"question": "Can I deploy over the Christmas holidays?", "source": "zentrova_engineering_guide.md", "evidence": "production freeze from 18 December to 3 January"}
+{"question": "How much extra do I get paid for being on call?", "source": "zentrova_engineering_guide.md", "evidence": "180 euros for every week"}
+{"question": "How fast must I respond to a P1 incident?", "source": "zentrova_engineering_guide.md", "evidence": "within 15 minutes"}
+{"question": "Do I get time off after being paged at the weekend?", "source": "zentrova_engineering_guide.md", "evidence": "compensatory day off"}
+{"question": "When is the postmortem due?", "source": "zentrova_engineering_guide.md", "evidence": "within 5 working days of the incident"}
+{"question": "When does the architecture forum meet?", "source": "zentrova_engineering_guide.md", "evidence": "every Thursday at 14:00"}
+{"question": "How do I set up my development laptop?", "source": "zentrova_engineering_guide.md", "evidence": "devbox setup"}
+{"question": "Where should I keep API keys and passwords for my service?", "source": "zentrova_engineering_guide.md", "evidence": "loaded at runtime from the company's secrets vault"}

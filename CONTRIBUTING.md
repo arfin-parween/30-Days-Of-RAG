@@ -32,6 +32,15 @@ Rules:
 
 Typos, broken links, outdated APIs and code that doesn't run are all good pull requests. For small fixes, open the PR directly. For bigger changes (rewriting a section, adding a new topic), open an issue first so we can agree on the approach.
 
+### 4. Add questions to the eval set
+
+The course measures every improvement against [`data/eval/ask_my_docs_eval.jsonl`](data/eval/ask_my_docs_eval.jsonl) (see [Day 6](06_Day_Chunking_and_Evaluation/README.md)). More good questions make every comparison more reliable.
+
+1. Add one line per question: `{"question": "...", "source": "<file in data/>", "evidence": "..."}`.
+2. Write the question the way a user would ask it, in your own words. Don't copy the document's wording.
+3. The evidence must be copied exactly from the document. Keep it short: just the words that answer the question.
+4. Run `python 06_Day_Chunking_and_Evaluation/code/3_evaluate_chunkers.py`. It refuses to run if any evidence isn't found, so a passing run means your lines are valid.
+
 ## Pull request checklist
 
 - [ ] One topic per PR
