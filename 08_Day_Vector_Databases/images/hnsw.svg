@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>HNSW: a layered graph. Search starts on the sparse top layer and moves down, getting closer to the query at every hop.</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f47230"/></marker></defs>
+<rect width="1000" height="480" fill="#fff"/>
+<text x="30" y="38" font-size="20" font-weight="700" fill="#1f2a37">How HNSW finds neighbours without checking every vector</text>
+<text x="30" y="61" font-size="13.5" fill="#5b6675">Every vector is a node in a graph, linked to its near neighbours. Upper layers keep only a few nodes, with long links.</text>
+<path d="M150,70 L900,70 L870,166 L120,166 Z" fill="#f6f8fa" stroke="#d5dbe3"/>
+<text x="30" y="114" font-size="14" font-weight="700" fill="#1f2a37">Layer 2</text>
+<text x="30" y="132" font-size="12" fill="#5b6675">few nodes, long hops</text>
+<path d="M150,200 L900,200 L870,296 L120,296 Z" fill="#f6f8fa" stroke="#d5dbe3"/>
+<text x="30" y="244" font-size="14" font-weight="700" fill="#1f2a37">Layer 1</text>
+<text x="30" y="262" font-size="12" fill="#5b6675">more nodes</text>
+<path d="M150,330 L900,330 L870,426 L120,426 Z" fill="#f6f8fa" stroke="#d5dbe3"/>
+<text x="30" y="374" font-size="14" font-weight="700" fill="#1f2a37">Layer 0</text>
+<text x="30" y="392" font-size="12" fill="#5b6675">every vector</text>
+<line x1="220" y1="129" x2="220" y2="259" stroke="#c3cad4" stroke-dasharray="3 4"/>
+<line x1="220" y1="259" x2="220" y2="389" stroke="#c3cad4" stroke-dasharray="3 4"/>
+<line x1="330" y1="245" x2="330" y2="375" stroke="#c3cad4" stroke-dasharray="3 4"/>
+<line x1="450" y1="262" x2="450" y2="392" stroke="#c3cad4" stroke-dasharray="3 4"/>
+<line x1="560" y1="130" x2="560" y2="260" stroke="#c3cad4" stroke-dasharray="3 4"/>
+<line x1="560" y1="260" x2="560" y2="390" stroke="#c3cad4" stroke-dasharray="3 4"/>
+<line x1="700" y1="257" x2="700" y2="387" stroke="#c3cad4" stroke-dasharray="3 4"/>
+<line x1="820" y1="137" x2="820" y2="267" stroke="#c3cad4" stroke-dasharray="3 4"/>
+<line x1="820" y1="267" x2="820" y2="397" stroke="#c3cad4" stroke-dasharray="3 4"/>
+<line x1="220" y1="129" x2="560" y2="130" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="560" y1="130" x2="820" y2="137" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="220" y1="259" x2="330" y2="245" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="330" y1="245" x2="450" y2="262" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="450" y1="262" x2="560" y2="260" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="560" y1="260" x2="700" y2="257" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="700" y1="257" x2="820" y2="267" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="170" y1="367" x2="220" y2="389" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="220" y1="389" x2="260" y2="386" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="260" y1="386" x2="295" y2="360" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="295" y1="360" x2="330" y2="375" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="330" y1="375" x2="380" y2="390" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="380" y1="390" x2="415" y2="382" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="415" y1="382" x2="450" y2="392" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="450" y1="392" x2="500" y2="389" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="500" y1="389" x2="530" y2="356" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="530" y1="356" x2="560" y2="390" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="560" y1="390" x2="600" y2="352" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="600" y1="352" x2="640" y2="382" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="640" y1="382" x2="670" y2="368" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="670" y1="368" x2="700" y2="387" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="700" y1="387" x2="745" y2="386" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="745" y1="386" x2="785" y2="364" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="785" y1="364" x2="820" y2="397" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="820" y1="397" x2="855" y2="382" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="855" y1="382" x2="880" y2="386" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="170" y1="367" x2="260" y2="386" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="295" y1="360" x2="380" y2="390" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="415" y1="382" x2="500" y2="389" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="530" y1="356" x2="600" y2="352" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="640" y1="382" x2="700" y2="387" stroke="#b5bfcc" stroke-width="1.2"/>
+<line x1="745" y1="386" x2="820" y2="397" stroke="#b5bfcc" stroke-width="1.2"/>
+<circle cx="220" cy="129" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="560" cy="130" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="820" cy="137" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="220" cy="259" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="330" cy="245" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="450" cy="262" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="560" cy="260" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="700" cy="257" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="820" cy="267" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="170" cy="367" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="220" cy="389" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="260" cy="386" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="295" cy="360" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="330" cy="375" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="380" cy="390" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="415" cy="382" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="450" cy="392" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="500" cy="389" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="530" cy="356" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="560" cy="390" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="600" cy="352" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="640" cy="382" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="670" cy="368" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="700" cy="387" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="745" cy="386" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="785" cy="364" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="820" cy="397" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="855" cy="382" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<circle cx="880" cy="386" r="6.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<line x1="220" y1="129" x2="560" y2="130" stroke="#f47230" stroke-width="3" marker-end="url(#a)"/>
+<line x1="560" y1="130" x2="560" y2="260" stroke="#f47230" stroke-width="3" marker-end="url(#a)"/>
+<line x1="560" y1="260" x2="700" y2="257" stroke="#f47230" stroke-width="3" marker-end="url(#a)"/>
+<line x1="700" y1="257" x2="700" y2="387" stroke="#f47230" stroke-width="3" marker-end="url(#a)"/>
+<line x1="700" y1="387" x2="745" y2="386" stroke="#f47230" stroke-width="3" marker-end="url(#a)"/>
+<circle cx="220" cy="129" r="9" fill="none" stroke="#f47230" stroke-width="2.5"/>
+<text x="220" y="111" font-size="12.5" font-weight="700" fill="#b8481a" text-anchor="middle">start here</text>
+<circle cx="745" cy="386" r="9" fill="none" stroke="#f47230" stroke-width="2.5"/>
+<path d="M770,393 L773.5,400.5 L781,401 L775,406.5 L777,414 L770,409.5 L763,414 L765,406.5 L759,401 L766.5,400.5 Z" fill="#f47230"/>
+<text x="786" y="422" font-size="12.5" font-weight="700" fill="#b8481a">your question</text>
+<text x="30" y="456" font-size="13" fill="#1f2a37">At each layer, hop to whichever neighbour is closest to the question, until no neighbour is closer; then drop down a layer.</text>
+<text x="30" y="474" font-size="12.5" fill="#5b6675">Only a few dozen of the vectors are ever compared. The price: a greedy search can occasionally miss the true nearest one.</text>
+</svg>
