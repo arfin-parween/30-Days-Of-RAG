@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f47230"/>
+    </marker>
+  </defs>
+  <rect width="960" height="470" fill="#ffffff"/>
+  <text x="30" y="40" font-size="22" font-weight="700" fill="#1f2a37">Anatomy of a cited answer</text>
+  <text x="30" y="64" font-size="14" fill="#5b6675">Numbered sources in, numbered citations out, and three checks that need no LLM</text>
+
+  <!-- Sources -->
+  <text x="30" y="104" font-size="13" font-weight="700" fill="#5b6675" letter-spacing="1">THE CONTEXT</text>
+  <g>
+    <rect x="30" y="116" width="300" height="82" rx="10" fill="#eaf3fd" stroke="#257de0" stroke-width="1.5"/>
+    <text x="46" y="142" font-size="15" font-weight="700" fill="#257de0">[1]</text>
+    <text x="76" y="142" font-size="14" fill="#1f2a37">travel_policy.pdf › Hotels · p. 1-2</text>
+    <text x="46" y="166" font-size="13" fill="#5b6675">"…In Berlin, London and Lisbon the</text>
+
+    <rect x="30" y="210" width="300" height="62" rx="10" fill="#eaf3fd" stroke="#257de0" stroke-width="1.5"/>
+    <text x="46" y="234" font-size="15" font-weight="700" fill="#257de0">[2]</text>
+    <text x="76" y="234" font-size="14" fill="#1f2a37">it_help.html › Connecting to the VPN</text>
+    <text x="46" y="256" font-size="13" fill="#5b6675">"Use the VPN client called Tunnelo…"</text>
+    <rect x="30" y="284" width="300" height="70" rx="10" fill="#f4f6f8" stroke="#c9d0da" stroke-width="1.5"/>
+    <text x="46" y="310" font-size="15" font-weight="700" fill="#5b6675">[3]</text>
+    <text x="76" y="310" font-size="14" fill="#1f2a37">travel_policy.pdf › Booking Travel · p. 1</text>
+    <text x="46" y="336" font-size="13" fill="#5b6675">retrieved, but not cited</text>
+  </g>
+  <text x="46" y="185" font-size="13" fill="#5b6675">limit is 190 euros per night."</text>
+
+  <!-- Reply -->
+  <text x="420" y="104" font-size="13" font-weight="700" fill="#5b6675" letter-spacing="1">THE REPLY (PROMPT v3)</text>
+  <rect x="420" y="116" width="510" height="150" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="1.5"/>
+  <text x="438" y="144" font-size="14" fill="#1f2a37"><tspan font-weight="700">Evidence:</tspan> <tspan fill="#257de0" font-weight="700">[2]</tspan> "Use the VPN client called Tunnelo…"</text>
+  <text x="438" y="168" font-size="14" fill="#1f2a37"><tspan fill="#257de0" font-weight="700" dx="72">[1]</tspan> "…the limit is 190 euros per night."</text>
+  <line x1="438" y1="184" x2="912" y2="184" stroke="#e6e9ee" stroke-width="1.5"/>
+  <text x="438" y="210" font-size="14" fill="#1f2a37"><tspan font-weight="700">Answer:</tspan> Yes, use the Tunnelo VPN on hotel Wi-Fi <tspan fill="#f47230" font-weight="700">[2]</tspan>.</text>
+  <text x="438" y="236" font-size="14" fill="#1f2a37">The hotel limit in Berlin is 190 euros per night <tspan fill="#f47230" font-weight="700">[1]</tspan>.</text>
+
+  <!-- Arrows from citations to sources -->
+  <path d="M 416 205 C 380 205, 370 241, 336 241" fill="none" stroke="#f47230" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <path d="M 416 231 C 370 231, 380 157, 336 157" fill="none" stroke="#f47230" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+  <!-- Checks -->
+  <text x="420" y="304" font-size="13" font-weight="700" fill="#5b6675" letter-spacing="1">THE CHECKS (check_citations)</text>
+  <g font-size="14" fill="#1f2a37">
+    <rect x="420" y="316" width="160" height="96" rx="10" fill="#e6f7f3" stroke="#00b894" stroke-width="1.5"/>
+    <text x="436" y="344" font-weight="700">1. It exists</text>
+    <text x="436" y="368" fill="#5b6675" font-size="13">every [n] is between</text>
+    <text x="436" y="388" fill="#5b6675" font-size="13">1 and 3 · catches [4]</text>
+    <rect x="595" y="316" width="160" height="96" rx="10" fill="#e6f7f3" stroke="#00b894" stroke-width="1.5"/>
+    <text x="611" y="344" font-weight="700">2. It's there</text>
+    <text x="611" y="368" fill="#5b6675" font-size="13">every sentence has</text>
+    <text x="611" y="388" fill="#5b6675" font-size="13">a citation</text>
+    <rect x="770" y="316" width="160" height="96" rx="10" fill="#e6f7f3" stroke="#00b894" stroke-width="1.5"/>
+    <text x="786" y="344" font-weight="700">3. It's right</text>
+    <text x="786" y="368" fill="#5b6675" font-size="13">each quote is in the</text>
+    <text x="786" y="388" fill="#5b6675" font-size="13">source it names</text>
+  </g>
+  <text x="30" y="400" font-size="13" fill="#5b6675">No citations at all? attribute() finds the</text>
+  <text x="30" y="420" font-size="13" fill="#5b6675">best-supporting source sentence for each</text>
+  <text x="30" y="440" font-size="13" fill="#5b6675">answer sentence with the reranker.</text>
+  <text x="420" y="446" font-size="13" fill="#5b6675">Not checked: whether the source really supports the sentence. That's Day 17's judge.</text>
+</svg>

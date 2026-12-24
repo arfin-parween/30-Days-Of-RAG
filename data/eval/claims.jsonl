@@ -1,0 +1,32 @@
+{"claim": "Staff get twenty-seven days of holiday a year on top of public holidays.", "source": "zentrova_handbook.md", "section": "Leave and Holidays", "supported": true}
+{"claim": "Once a quarter you can take a day off without warning, as long as you tell your team early in the morning.", "source": "zentrova_handbook.md", "section": "Leave and Holidays", "supported": true}
+{"claim": "Nobody may schedule meetings on the second Friday of each month.", "source": "zentrova_handbook.md", "section": "Working Hours", "supported": true}
+{"claim": "Working from another country is limited to 34 days a year.", "source": "zentrova_handbook.md", "section": "Remote Work", "supported": true}
+{"claim": "New starters can claim 640 euros to set up a home office.", "source": "zentrova_handbook.md", "section": "Remote Work", "supported": true}
+{"claim": "The main carer gets 22 weeks off on full pay after a child arrives.", "source": "zentrova_handbook.md", "section": "Parental Leave", "supported": true}
+{"claim": "Books cheaper than 40 euros don't need anyone's approval.", "source": "zentrova_handbook.md", "section": "Learning Budget", "supported": true}
+{"claim": "A stolen laptop has to be reported to IT within a day.", "source": "zentrova_handbook.md", "section": "Equipment", "supported": true}
+{"claim": "Receipts go into Ledgerly no later than 47 days after you buy something.", "source": "zentrova_handbook.md", "section": "Expenses", "supported": true}
+{"claim": "Dogs can come to the Lisbon office twice a week.", "source": "zentrova_handbook.md", "section": "Office Pets", "supported": true}
+{"claim": "Changes to production services must be approved by two reviewers.", "source": "zentrova_engineering_guide.md", "section": "Development Workflow", "supported": true}
+{"claim": "If nobody responds to an alert within ten minutes, it goes to the backup engineer.", "source": "zentrova_engineering_guide.md", "section": "On-call", "supported": true}
+{"claim": "Each week on call pays 180 euros.", "source": "zentrova_engineering_guide.md", "section": "On-call", "supported": true}
+{"claim": "Most backend code is written in Go.", "source": "zentrova_engineering_guide.md", "section": "Architecture", "supported": true}
+{"claim": "API keys are fetched from a vault while the service runs, never kept in the repository.", "source": "zentrova_engineering_guide.md", "section": "Development Environment", "supported": true}
+{"claim": "Your account is blocked for half an hour after five failed logins.", "source": "zentrova_it_help.html", "section": "Resetting your password", "supported": true}
+{"claim": "Turn on Tunnelo when you work from a cafe.", "source": "zentrova_it_help.html", "section": "Connecting to the VPN", "supported": true}
+{"claim": "Printing in colour needs your manager's okay.", "source": "zentrova_it_help.html", "section": "Printing", "supported": true}
+{"claim": "The password for visitors' Wi-Fi is changed every week.", "source": "zentrova_it_help.html", "section": "Guest Wi-Fi", "supported": true}
+{"claim": "Trips have to be booked in Wayfare two weeks before you leave.", "source": "zentrova_travel_policy.pdf", "section": "Booking Travel", "supported": true}
+{"claim": "If the train takes under five hours, go by train even when flying is cheaper.", "source": "zentrova_travel_policy.pdf", "section": "Flights and Trains", "supported": true}
+{"claim": "A night in a London hotel is covered up to 190 euros.", "source": "zentrova_travel_policy.pdf", "section": "Hotels", "supported": true}
+{"claim": "A trip costing more than 2,000 euros needs a VP to sign it off.", "source": "zentrova_travel_policy.pdf", "section": "Approvals", "supported": true}
+{"claim": "In an emergency on a business trip, call +351 555 0199.", "source": "zentrova_travel_policy.pdf", "section": "Travel Insurance and Emergencies", "supported": true}
+{"claim": "Staff get thirty days of holiday a year.", "source": "zentrova_handbook.md", "section": "Leave and Holidays", "supported": false, "why": "wrong number (27), written as a word"}
+{"claim": "Each week on call pays 250 euros.", "source": "zentrova_engineering_guide.md", "section": "On-call", "supported": false, "why": "wrong number (180)"}
+{"claim": "A night in a London hotel is covered up to 220 euros.", "source": "zentrova_travel_policy.pdf", "section": "Hotels", "supported": false, "why": "wrong number (190)"}
+{"claim": "Employees can work from abroad for up to two months a year.", "source": "zentrova_handbook.md", "section": "Remote Work", "supported": false, "why": "wrong amount (34 days), no digits"}
+{"claim": "Cats are welcome in the office on Mondays.", "source": "zentrova_handbook.md", "section": "Office Pets", "supported": false, "why": "contradicts the document (cats are not allowed)"}
+{"claim": "The Lisbon office has a gym on the ground floor.", "source": null, "section": null, "supported": false, "why": "not in any document"}
+{"claim": "Employees get a free lunch every Friday.", "source": null, "section": null, "supported": false, "why": "not in any document"}
+{"claim": "The company matches pension contributions up to 5 percent.", "source": null, "section": null, "supported": false, "why": "not in any document"}

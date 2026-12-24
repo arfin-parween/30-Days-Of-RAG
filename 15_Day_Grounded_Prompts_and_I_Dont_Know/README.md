@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 15 · Grounded Prompts and Saying "I Don't Know"
 
-[← Day 14](../14_Day_Review_Retrieval_Strategies/README.md) · [🏠 Home](../README.md) · Day 16 →
+[← Day 14](../14_Day_Review_Retrieval_Strategies/README.md) · [🏠 Home](../README.md) · [Day 16 →](../16_Day_Citations_and_Source_Attribution/README.md)
 
 </div>
 
@@ -325,7 +325,7 @@ Share your solutions in [`community-solutions/day-15/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 14](../14_Day_Review_Retrieval_Strategies/README.md) · [🏠 Home](../README.md) · Day 16 (coming soon) →
+[← Day 14](../14_Day_Review_Retrieval_Strategies/README.md) · [🏠 Home](../README.md) · [Day 16 →](../16_Day_Citations_and_Source_Attribution/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 
