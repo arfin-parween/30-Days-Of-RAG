@@ -79,7 +79,7 @@ You do not need a machine learning background.
 | 13 | [Parent-Document and Contextual Retrieval](13_Day_Parent_and_Contextual_Retrieval/README.md) | ✅ |
 | 14 | [Review: Comparing Retrieval Strategies](14_Day_Review_Retrieval_Strategies/README.md) | ✅ |
 | | **Week 3: Generation and Evaluation** | |
-| 15 | Grounded Prompts and Saying "I Don't Know" | 🔜 |
+| 15 | [Grounded Prompts and Saying "I Don't Know"](15_Day_Grounded_Prompts_and_I_Dont_Know/README.md) | ✅ |
 | 16 | Citations and Source Attribution | 🔜 |
 | 17 | Evaluating RAG (Metrics and LLM-as-Judge) | 🔜 |
 | 18 | Conversational RAG | 🔜 |
@@ -113,11 +113,12 @@ You do not need a machine learning background.
 ├── 08_Day_Vector_Databases/
 ├── ...
 ├── 14_Day_Review_Retrieval_Strategies/ # Week 2 scorecard: every retrieval technique, measured
+├── 15_Day_Grounded_Prompts_and_I_Dont_Know/
 ├── assets/                       # banner, diagrams, scripts that generate the visuals
 ├── data/                         # sample documents (Markdown, PDF, HTML) used across the course
 │   ├── archive/                  # an outdated policy, for the filtering lesson (Day 9)
 │   ├── metadata/                 # catalog.json: department, status and date per document
-│   └── eval/                     # three eval sets: everyday, exact-term and messy questions
+│   └── eval/                     # eval sets: everyday, exact-term, messy and unanswerable questions
 ├── community-solutions/          # your exercise solutions, by day
 ├── translations/                 # the course in other languages
 ├── requirements.txt

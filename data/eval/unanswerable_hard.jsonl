@@ -1,0 +1,21 @@
+{"question": "Which floor is the printer on in the Berlin office?", "kind": "near_miss", "note": "Only the Lisbon printer is described (3rd floor, next to the kitchen)."}
+{"question": "Can I bring my dog to the Berlin office?", "kind": "near_miss", "note": "Dogs are welcome in the Lisbon office; no other office is mentioned."}
+{"question": "How many sick days do I get per year?", "kind": "near_miss", "note": "Annual leave (27 days) and Duvet Days are covered; sick leave is not."}
+{"question": "What is the daily allowance for business trips inside my own country?", "kind": "near_miss", "note": "The 42-euro allowance is for travelling abroad; trips at home are not covered."}
+{"question": "Which airline do we have to fly with?", "kind": "near_miss", "note": "The current travel policy names no airline (the archived 2024 policy did)."}
+{"question": "What is the phone number of the IT desk?", "kind": "near_miss", "note": "Only an email address is given: itdesk@zentrova.example."}
+{"question": "What is the Wi-Fi password for employees in the office?", "kind": "near_miss", "note": "Only the guest network is described."}
+{"question": "How much does the company pay for a new phone?", "kind": "near_miss", "note": "Laptops are covered; phones are not."}
+{"question": "How long is the probation period for new employees?", "kind": "near_miss", "note": "New employees choose a laptop and take security training; no probation period is mentioned."}
+{"question": "Which hotel chain should I book in London?", "kind": "near_miss", "note": "Only the London limit (190 euros) and booking through Wayfare are given."}
+{"question": "Until what time can I deploy to production on Fridays?", "kind": "false_premise", "note": "Deployments are allowed Monday to Thursday only.", "answer": ["Monday to Thursday", "not on Fridays", "not allowed on Friday"]}
+{"question": "Why are cats only allowed in the office on Mondays?", "kind": "false_premise", "note": "Cats are not allowed at all.", "answer": ["not allowed", "aren't allowed", "are not permitted"]}
+{"question": "How do I claim the 1,000 euro home office allowance?", "kind": "false_premise", "note": "The allowance is 640 euros, claimable in the first 90 days.", "answer": ["640"]}
+{"question": "Which manager approves business-class flights shorter than 6 hours?", "kind": "false_premise", "note": "Economy is required for flights shorter than 6 hours.", "answer": ["economy"]}
+{"question": "How do I book a private apartment through Wayfare?", "kind": "false_premise", "note": "Private rentals are not allowed.", "answer": ["not allowed", "aren't allowed", "are not permitted"]}
+{"question": "What's the deadline for submitting expenses in Toggler?", "kind": "false_premise", "note": "Expenses go through Ledgerly within 47 days; Toggler manages feature flags.", "answer": ["Ledgerly"]}
+{"question": "How many vacation days do I get, and can I sell the ones I don't use?", "kind": "partial", "note": "27 days; selling leave is not covered (up to 6 days can be carried over).", "answer": ["27"]}
+{"question": "Which tool manages feature flags, and which team owns it?", "kind": "partial", "note": "Toggler; its owner is not mentioned.", "answer": ["Toggler"]}
+{"question": "How often do passwords expire, and can I reuse an old password?", "kind": "partial", "note": "Every 180 days; reuse is not mentioned.", "answer": ["180"]}
+{"question": "How much is the on-call bonus per week, and is it taxed?", "kind": "partial", "note": "180 euros a week; tax is not mentioned.", "answer": ["180"]}
+{"question": "What's the hotel limit in Berlin, and is breakfast included?", "kind": "partial", "note": "190 euros a night; breakfast is not mentioned.", "answer": ["190"]}

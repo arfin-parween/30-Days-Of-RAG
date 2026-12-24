@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 14 · Review: Comparing Retrieval Strategies
 
-[← Day 13](../13_Day_Parent_and_Contextual_Retrieval/README.md) · [🏠 Home](../README.md) · Day 15 →
+[← Day 13](../13_Day_Parent_and_Contextual_Retrieval/README.md) · [🏠 Home](../README.md) · [Day 15 →](../15_Day_Grounded_Prompts_and_I_Dont_Know/README.md)
 
 </div>
 
@@ -163,7 +163,7 @@ Share it in [`community-solutions/day-14/<your-username>/`](../community-solutio
 
 <div align="center">
 
-[← Day 13](../13_Day_Parent_and_Contextual_Retrieval/README.md) · [🏠 Home](../README.md) · Day 15 (coming soon) →
+[← Day 13](../13_Day_Parent_and_Contextual_Retrieval/README.md) · [🏠 Home](../README.md) · [Day 15 →](../15_Day_Grounded_Prompts_and_I_Dont_Know/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 
