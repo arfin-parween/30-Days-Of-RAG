@@ -1,0 +1,23 @@
+"""Ask My Docs v1: question answering over your own documents.
+
+Every module is one step of the pipeline, and the day that introduced it:
+
+    config.py      all settings in one place                       (Day 7)
+    llm.py         talk to any OpenAI-compatible LLM               (Days 1-2)
+    prompt.py      the grounded prompt and the context block       (Days 2, 5)
+    embeddings.py  text -> vectors                                 (Day 3)
+    index.py       embed chunks, cache them, search them           (Days 3-4)
+    vectorstore.py the same, in a vector database (Chroma)         (Day 8)
+    metadata.py    document metadata and search filters            (Day 9)
+    bm25.py        keyword search, written by hand                 (Day 10)
+    hybrid.py      vectors + keywords, fused with RRF              (Day 10)
+    rerank.py      re-order candidates with a cross-encoder        (Day 11)
+    query.py       rewrite, multi-query and HyDE before searching  (Day 12)
+    loaders.py     files and web pages -> Documents                (Day 5)
+    cleaning.py    fix extracted text                              (Day 5)
+    chunkers.py    Documents -> chunks                             (Day 6)
+    pipeline.py    retrieve -> augment -> generate                 (Day 4)
+    evaluate.py    score retrieval and answers                     (Days 6-7)
+"""
+
+__version__ = "1.5"
