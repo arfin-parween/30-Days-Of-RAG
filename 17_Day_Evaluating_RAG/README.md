@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 17 · Evaluating RAG (Metrics and LLM-as-Judge)
 
-[← Day 16](../16_Day_Citations_and_Source_Attribution/README.md) · [🏠 Home](../README.md) · Day 18 →
+[← Day 16](../16_Day_Citations_and_Source_Attribution/README.md) · [🏠 Home](../README.md) · [Day 18 →](../18_Day_Conversational_RAG/README.md)
 
 </div>
 
@@ -286,7 +286,7 @@ Share your solutions in [`community-solutions/day-17/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 16](../16_Day_Citations_and_Source_Attribution/README.md) · [🏠 Home](../README.md) · Day 18 (coming soon) →
+[← Day 16](../16_Day_Citations_and_Source_Attribution/README.md) · [🏠 Home](../README.md) · [Day 18 →](../18_Day_Conversational_RAG/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 

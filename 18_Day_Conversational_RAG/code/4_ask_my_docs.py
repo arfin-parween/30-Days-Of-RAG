@@ -1,0 +1,329 @@
+"""Ask My Docs v1.10: it remembers the conversation.
+
+New in v1.10 (Day 18):
+- follow-ups work: "How long are they valid?" is rewritten as a standalone question
+  before searching (--memory condense: one small LLM call per follow-up), and the
+  app shows what it searched for
+- the last 3 turns are shown to the LLM that writes the answer, so it can follow
+  the conversation; facts still come only from the sources
+- :new starts a new conversation, :history shows it
+
+From v1.9 (Day 17):
+- --judge: after each answer, a second LLM call checks that every claim in it is
+  stated in the sources (the faithfulness judge from ask_my_docs/judge.py)
+
+From v1.8 (Day 16):
+- prompt v3: sources are numbered [1] [2] [3] and the LLM cites one after every sentence
+- citations are checked: each [n] must exist, every sentence needs one, and
+  each evidence quote must be in the source it's attributed to
+- the answer ends with the sources it cited: file, section and page
+- --attribute: for every sentence, also compute the best-supporting source with
+  the reranker, and flag sentences where it disagrees with the LLM's citation
+
+From v1.7 (Day 15): evidence quotes, answer checks, the --min-relevance gate.
+
+Run:  python 4_ask_my_docs.py                              (prompt v3, parents, hybrid, rerank, condense)
+      python 4_ask_my_docs.py --memory heuristic           (no LLM call for follow-ups)
+      python 4_ask_my_docs.py --memory last                (no memory, like v1.9)
+      python 4_ask_my_docs.py --judge                      (judge every answer: one more LLM call each)
+      python 4_ask_my_docs.py --attribute                  (also compute citations)
+      python 4_ask_my_docs.py --prompt v1 --attribute      (no citations asked for: compute them)
+      python 4_ask_my_docs.py --query rewrite --min-relevance -9   (with the off-topic gate)
+      python 4_ask_my_docs.py --no-parents                 (plain chunks, like v1.5)
+      python 4_ask_my_docs.py --query multi                (question + 3 LLM variants, fused)
+      python 4_ask_my_docs.py --no-rerank                   (like v1.3)
+      python 4_ask_my_docs.py --search vector               (vector first stage; or bm25)
+      python 4_ask_my_docs.py --where "department=it"       (search only IT documents)
+      python 4_ask_my_docs.py --path my_folder/             (your own files)
+
+While chatting:
+  :new          start a new conversation (forget the earlier turns)
+  :history      show the conversation so far, with what was searched for each turn
+  :memory heuristic   switch between last, previous, all, heuristic and condense
+  :prompt v1    switch between the prompts v0, v1, v2 and v3
+  :attribute    compute citations for every answer (:attribute off to stop)
+  :judge        judge every answer's faithfulness (:judge off to stop)
+  :gate -9      set the relevance gate (:gate off to remove it)
+  :raw          show the LLM's full last reply, with its Evidence line
+  :query multi  switch between none, rewrite, multi and hyde
+  :rerank off   switch the reranker off (or on)
+  :search bm25  switch the first stage between hybrid, vector and bm25
+  :filter department=finance, updated>=20260101   set a filter for the next questions
+  :filter off   remove it          :filter   show the current filter
+  :eval         score retrieval on both course eval sets (course data only)
+  :docs         list the loaded documents with their metadata
+  :k 3          change how many chunks are retrieved
+  :context      show the full context sent with the last question
+  :quit         exit
+"""
+
+import argparse
+from pathlib import Path
+
+from ask_my_docs import __version__, config
+from ask_my_docs.chunkers import CHUNKERS
+from ask_my_docs.conversation import STRATEGIES as MEMORY, History, search_query
+from ask_my_docs.citations import answer_sentences, attribute, cited_numbers
+from ask_my_docs.evaluate import hit_rate, load_eval_set, mrr, run_retrieval_eval
+from ask_my_docs.hybrid import MODES, HybridStore
+from ask_my_docs.judge import judge_faithfulness
+from ask_my_docs.loaders import load_folder, load_path, load_url
+from ask_my_docs.parents import ParentStore
+from ask_my_docs.metadata import CURRENT_ONLY, attach_catalog, combine, filter_from_question, parse_filter
+from ask_my_docs.pipeline import answer
+from ask_my_docs.prompt import NUMBERED, PROMPTS
+from ask_my_docs.query import STRATEGIES, QueryStore
+from ask_my_docs.rerank import RerankStore, cross_encoder
+from ask_my_docs.vectorstore import ChromaStore
+
+# Below every supported claim in data/eval/claims.jsonl (lowest: -3.99, see 2_attribute_claims.py).
+# A low score is a red flag; a high score is NOT proof: wrong-number claims score high too.
+WEAK_SUPPORT = -5.0
+
+
+def describe(info: dict) -> str:
+    """Where a source came from: its reranker score and its rank before reranking."""
+    parts = [f"found by {info['found_by']} of {info['queries']} queries"] if "found_by" in info else []
+    if "child_rank" in info:
+        parts.append(f"via child #{info['child_rank']}")
+    if "rerank" in info:
+        parts.append(f"R {info['rerank']:>6.2f} (was #{info['first_rank']})")
+    for name, key in (("V", "vector_rank"), ("B", "bm25_rank")):
+        if key in info:
+            parts.append(f"{name} #{info[key]}" if info[key] else f"{name}  -")
+    return "  ".join(parts)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=f"Ask My Docs v{__version__}")
+    parser.add_argument("--path", type=Path, default=config.DATA_DIR, help="a file or a folder")
+    parser.add_argument("--url", action="append", default=[], help="a web page to add (repeatable)")
+    parser.add_argument("--chunker", default=config.CHUNKER, choices=list(CHUNKERS))
+    parser.add_argument("--k", type=int, default=config.TOP_K, help="chunks sent to the LLM per question")
+    parser.add_argument("--no-parents", action="store_true",
+                        help="index plain chunks (--chunker) instead of contextual children of sections")
+    parser.add_argument("--query", default="none", choices=STRATEGIES, help="transform the question first")
+    parser.add_argument("--search", default="hybrid", choices=MODES, help="the first stage")
+    parser.add_argument("--no-rerank", action="store_true", help="don't rerank (v1.3 behaviour)")
+    parser.add_argument("--candidates", type=int, default=config.RERANK_CANDIDATES,
+                        help="how many first-stage results the reranker reads")
+    parser.add_argument("--where", default="", help='a filter, e.g. "department=it, updated>=20260101"')
+    parser.add_argument("--archive", action="store_true", help="also load the old versions in data/archive/")
+    parser.add_argument("--all-versions", action="store_true", help="don't filter out archived documents")
+    parser.add_argument("--no-auto-filter", action="store_true", help="don't read filters from the question")
+    parser.add_argument("--min-score", type=float, default=config.MIN_SCORE,
+                        help="refuse without calling the LLM if the best chunk's cosine is below this (0 = off)")
+    parser.add_argument("--min-relevance", type=float, default=config.MIN_RELEVANCE,
+                        help="refuse without calling the LLM if the reranker scores the best chunk below this")
+    parser.add_argument("--prompt", default=config.PROMPT, choices=list(PROMPTS), help="the system prompt (Days 15-16)")
+    parser.add_argument("--attribute", action="store_true",
+                        help="compute each sentence's best-supporting source with the reranker (Day 16)")
+    parser.add_argument("--judge", action="store_true", help="judge every answer's faithfulness with the LLM (Day 17)")
+    parser.add_argument("--memory", default="condense", choices=MEMORY,
+                        help="how a follow-up becomes a search query (Day 18)")
+    args = parser.parse_args()
+
+    documents = load_path(args.path) + [load_url(url) for url in args.url]
+    if args.archive:
+        documents += load_folder(config.ARCHIVE_DIR)
+    if not documents:
+        raise SystemExit("No documents found. Supported: .md .txt .pdf .html .htm")
+    attach_catalog(documents)
+    chunker = args.chunker if args.no_parents else "children-200-contextual-of-sections"
+    store = ChromaStore(chunker, name=args.path.stem + ("-archive" if args.archive else ""))
+    reranker = RerankStore(HybridStore(store, args.search), candidates=args.candidates, enabled=not args.no_rerank)
+    # Outside in: rewrite the question -> map children to parents -> rerank children -> hybrid search
+    index = QueryStore(reranker if args.no_parents else ParentStore(reranker), args.query)
+    print(f"📚 Ask My Docs v{__version__} · {args.path.name} · {chunker} · {index.mode} · "
+          f"k={args.k} · prompt {args.prompt} · memory {args.memory} · {config.LLM_MODEL}")
+    print(f"Loaded {len(documents)} documents")
+    index.sync(documents)
+    if reranker.enabled:
+        cross_encoder()  # load the reranker now, so the first question isn't slow
+
+    base = None if args.all_versions else CURRENT_ONLY  # applied to every search
+    sticky = parse_filter(args.where)                   # set by --where or :filter
+    print(f"Filter: {combine(base, sticky)}")
+    prompt, gate, show_attribution, judging = args.prompt, args.min_relevance, args.attribute, args.judge
+    if gate is not None:
+        print(f"Gate: refuse when the best chunk's reranker score is below {gate}")
+    print("Type a question, or :quit to exit.\n")
+
+    k, last = args.k, None
+    history, memory = History(), args.memory
+    while True:
+        try:
+            question = input("❓ ").strip()
+        except (EOFError, KeyboardInterrupt):
+            break
+        if not question:
+            continue
+        if question in (":quit", ":q"):
+            break
+        if question == ":new":
+            history.clear()
+            print("   🧹 new conversation\n")
+            continue
+        if question == ":history":
+            if not history.turns:
+                print("   (no turns yet)\n")
+            for n, turn in enumerate(history.turns, start=1):
+                print(f"   {n}. {turn.message}")
+                if turn.query != turn.message:
+                    print(f"      ✏️  searched: {turn.query}")
+                print(f"      💬 {turn.answer[:100]}{'…' if len(turn.answer) > 100 else ''}")
+            print()
+            continue
+        if question.startswith(":memory "):
+            strategy = question.split()[1]
+            if strategy not in MEMORY:
+                print(f"   choose from: {', '.join(MEMORY)}\n")
+                continue
+            memory = strategy
+            print(f"   follow-ups now use: {memory}\n")
+            continue
+        if question == ":eval":
+            for path in (config.EVAL_DIR / "ask_my_docs_eval.jsonl", config.EVAL_DIR / "exact_terms.jsonl"):
+                results = run_retrieval_eval(load_eval_set(documents, path), index, where=combine(base, sticky))
+                print(f"   {path.stem:<18} hit@1 {hit_rate(results, 1):.0%} · hit@{k} {hit_rate(results, k):.0%} · "
+                      f"MRR {mrr(results):.2f}")
+            print()
+            continue
+        if question.startswith(":prompt "):
+            version = question.split()[1]
+            if version not in PROMPTS:
+                print(f"   choose from: {', '.join(PROMPTS)}\n")
+                continue
+            prompt = version
+            print(f"   now answering with prompt {prompt}\n")
+            continue
+        if question.startswith(":gate"):
+            value = question.removeprefix(":gate").strip()
+            try:
+                gate = None if value in ("", "off") else float(value)
+            except ValueError:
+                print("   use :gate -9 or :gate off\n")
+                continue
+            print(f"   gate: {'off' if gate is None else f'refuse below {gate}'}\n")
+            continue
+        if question in (":attribute", ":attribute on", ":attribute off"):
+            show_attribution = not question.endswith("off")
+            print(f"   computed citations: {'on' if show_attribution else 'off'}\n")
+            continue
+        if question in (":judge", ":judge on", ":judge off"):
+            judging = not question.endswith("off")
+            print(f"   judge: {'on' if judging else 'off'}\n")
+            continue
+        if question == ":raw":
+            print((last.raw if last and last.raw else "   (no LLM reply yet)"), "\n")
+            continue
+        if question.startswith(":query "):
+            strategy = question.split()[1]
+            if strategy not in STRATEGIES:
+                print(f"   choose from: {', '.join(STRATEGIES)}\n")
+                continue
+            index.strategy = strategy
+            print(f"   now searching with {index.mode}\n")
+            continue
+        if question in (":rerank on", ":rerank off"):
+            reranker.enabled = question.endswith("on")
+            if reranker.enabled:
+                cross_encoder()
+            print(f"   now searching with {index.mode}\n")
+            continue
+        if question.startswith(":search "):
+            mode = question.split()[1]
+            if mode not in MODES:
+                print(f"   choose from: {', '.join(MODES)}\n")
+                continue
+            reranker.first_stage.mode = mode
+            print(f"   now searching with {index.mode}\n")
+            continue
+        if question == ":docs":
+            for doc in documents:
+                m = doc.metadata
+                print(f"   {m['type']:<5} {m['source']:<34} {m.get('department', '-'):<12} "
+                      f"{m['status']:<9} {m.get('updated', '-')}")
+            print()
+            continue
+        if question == ":filter":
+            print(f"   filter: {combine(base, sticky)}\n")
+            continue
+        if question.startswith(":filter "):
+            text = question.removeprefix(":filter ").strip()
+            try:
+                sticky = None if text == "off" else parse_filter(text)
+            except ValueError as error:
+                print(f"   {error}\n")
+                continue
+            print(f"   filter: {combine(base, sticky)}\n")
+            continue
+        if question.startswith(":k "):
+            k = int(question.split()[1])
+            print(f"   now retrieving {k} chunks\n")
+            continue
+        if question == ":context":
+            print((last.context if last and last.context else "   (no context sent yet)"), "\n")
+            continue
+
+        # Day 18: a follow-up becomes a standalone question before anything else sees it
+        standalone = search_query(question, history, memory)
+        if standalone != question:
+            print(f"   ✏️  standalone: {standalone}")
+        auto, phrase = (None, "") if (sticky or args.no_auto_filter) else filter_from_question(standalone)
+        if auto:
+            print(f"   🔎 filter {auto} (you said {phrase!r})")
+        last = answer(standalone, index, k, args.min_score, where=combine(base, sticky, auto),
+                      min_relevance=gate, prompt=prompt, conversation=history.as_text())
+        history.add(question, standalone, last.text)
+        if index.strategy != "none":
+            for query in index.last_queries[0]:
+                print(f"   ✏️  {query[:110]}{'…' if len(query) > 110 else ''}")
+        print(f"   sources ({index.mode}):")
+        infos = index.explain[0] if index.explain else [{}] * len(last.hits)
+        for n, ((chunk, score), info) in enumerate(zip(last.hits, infos), start=1):
+            print(f"  [{n}] {score:.3f} {'█' * round(score * 20):<20} {describe(info):<36} {chunk.label()}")
+        print(f"\n💬 {last.text}\n")
+        if not last.refused_early:
+            c = last.check
+            quoting = prompt in ("v2", "v3")  # only these ask for evidence quotes
+            mark = "✅" if c.ok and (c.refused or c.quotes or not quoting) else "⚠️ "
+            print(f"   {mark} {c.summary(expect_quotes=quoting)}")
+        if last.citations is not None and not last.check.refused:
+            if last.citations.ok:
+                print(f"   ✅ citations check out")
+            for problem in last.citations.problems():
+                print(f"   ⚠️  {problem}")
+            if last.citations.cited:
+                print("   📎 sources cited:")
+                for n in last.citations.cited:
+                    print(f"      [{n}] {last.hits[n - 1][0].label()}")
+        if show_attribution and not last.refused_early and not last.check.refused:
+            print("   🔍 computed citations (reranker):")
+            for sentence, a in zip(answer_sentences(last.text), attribute(answer_sentences(last.text), last.hits)):
+                llm = cited_numbers(sentence) if prompt in NUMBERED else []
+                note = "" if not llm or a.source in llm else f"  ⚠️ the LLM cited {', '.join(f'[{m}]' for m in llm)}"
+                if a.score < WEAK_SUPPORT:
+                    note += "  ⚠️ weak support: no source sentence says this"
+                print(f'      [{a.source}] "{a.sentence[:60]}{"…" if len(a.sentence) > 60 else ""}"  '
+                      f"(score {a.score:.1f}){note}")
+        if judging and not last.refused_early and not last.check.refused:
+            verdict = judge_faithfulness(last.context, last.text)
+            mark = {True: "✅", False: "⚠️ ", None: "❔"}[verdict.ok]
+            label = {True: "faithful", False: "NOT faithful", None: "no verdict"}[verdict.ok]
+            print(f"   🧑‍⚖️ {mark} judge: {label} · {verdict.reason}")
+        rerank = f" (rerank {reranker.rerank_seconds * 1000:.0f} ms)" if reranker.enabled else ""
+        if last.refused_early:
+            why = (f"reranker score {last.relevance:.2f} is below the gate {gate}"
+                   if gate is not None and last.relevance is not None and last.relevance < gate
+                   else f"best score below {args.min_score}")
+            print(f"   ⏱ retrieve {last.retrieve_s * 1000:.0f} ms{rerank} · no LLM call ({why})\n")
+        else:
+            tokens = f" · {last.usage['prompt_tokens']} prompt tokens" if last.usage else ""
+            print(f"   ⏱ retrieve {last.retrieve_s * 1000:.0f} ms{rerank} · generate {last.generate_s:.1f} s{tokens}\n")
+
+    print("Bye!")
+
+
+if __name__ == "__main__":
+    main()
