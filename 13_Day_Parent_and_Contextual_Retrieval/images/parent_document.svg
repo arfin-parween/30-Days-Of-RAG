@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Segoe UI, system-ui, -apple-system, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" fill="#ffffff"/>
+  <text x="30" y="40" font-size="22" font-weight="700" fill="#1f2a37">Search the small child. Send the whole parent.</text>
+  <text x="30" y="66" font-size="14" fill="#5b6675">Q: "Can I deploy over the Christmas holidays?"</text>
+
+  <!-- the question -->
+  <rect x="30" y="236" width="170" height="56" rx="8" fill="#eaf2fc" stroke="#257de0" stroke-width="2"/>
+  <text x="115" y="260" font-size="13" font-weight="700" fill="#1f2a37" text-anchor="middle">question</text>
+  <text x="115" y="279" font-size="12" fill="#5b6675" text-anchor="middle">"deploy … Christmas"</text>
+  <line x1="200" y1="264" x2="276" y2="264" stroke="#257de0" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="238" y="254" font-size="12" fill="#257de0" text-anchor="middle">matches</text>
+
+  <!-- the parent section -->
+  <rect x="280" y="90" width="400" height="370" rx="10" fill="#f8fafc" stroke="#9aa5b4" stroke-width="2"/>
+  <text x="298" y="116" font-size="14" font-weight="700" fill="#1f2a37">## Development Workflow</text>
+  <text x="662" y="116" font-size="12" fill="#5b6675" text-anchor="end">the parent: 2,725 chars</text>
+
+  <rect x="298" y="130" width="364" height="34" rx="5" fill="#ffffff" stroke="#c9d0da"/>
+  <text x="310" y="152" font-size="12" fill="#8a94a3">Zentrova Labs uses trunk-based development…</text>
+  <rect x="298" y="172" width="364" height="34" rx="5" fill="#ffffff" stroke="#c9d0da"/>
+  <text x="310" y="194" font-size="12" fill="#8a94a3">Every change needs a pull request…</text>
+  <rect x="298" y="214" width="364" height="34" rx="5" fill="#ffffff" stroke="#c9d0da"/>
+  <text x="310" y="236" font-size="12" fill="#8a94a3">All code is tested by … Conveyor…</text>
+
+  <rect x="298" y="256" width="364" height="34" rx="5" fill="#eaf2fc" stroke="#257de0" stroke-width="2.5"/>
+  <text x="310" y="278" font-size="12" fill="#1f2a37">Deployments to production happen through Conveyor…</text>
+
+  <rect x="298" y="298" width="364" height="34" rx="5" fill="#ffffff" stroke="#c9d0da"/>
+  <text x="310" y="320" font-size="12" fill="#8a94a3">New features are released behind feature flags…</text>
+
+  <rect x="298" y="340" width="364" height="48" rx="5" fill="#e6f8f3" stroke="#00b894" stroke-width="2.5"/>
+  <text x="310" y="360" font-size="12" font-weight="700" fill="#1f2a37">Every year there is a production freeze</text>
+  <text x="310" y="378" font-size="12" font-weight="700" fill="#1f2a37">from 18 December to 3 January…</text>
+
+  <rect x="298" y="396" width="364" height="34" rx="5" fill="#ffffff" stroke="#c9d0da"/>
+  <text x="310" y="418" font-size="12" fill="#8a94a3">… (more children)</text>
+  <text x="480" y="450" font-size="12" fill="#5b6675" text-anchor="middle">each child: up to 200 chars, with a "[document › section]" prefix</text>
+
+  <!-- callouts -->
+  <line x1="680" y1="273" x2="716" y2="273" stroke="#257de0" stroke-width="2"/>
+  <text x="724" y="268" font-size="13" font-weight="700" fill="#1f2a37">the child that matched</text>
+  <text x="724" y="286" font-size="12" fill="#5b6675">it mentions deployments,</text>
+  <text x="724" y="302" font-size="12" fill="#5b6675">but not Christmas</text>
+
+  <line x1="680" y1="364" x2="716" y2="364" stroke="#00b894" stroke-width="2"/>
+  <text x="724" y="359" font-size="13" font-weight="700" fill="#1f2a37">the answer</text>
+  <text x="724" y="377" font-size="12" fill="#5b6675">wasn't a top match on its own,</text>
+  <text x="724" y="393" font-size="12" fill="#5b6675">but it's in the parent the LLM gets</text>
+
+  <text x="724" y="150" font-size="13" font-weight="700" fill="#1f2a37">The trade-off</text>
+  <text x="724" y="170" font-size="12" fill="#5b6675">precise matching (small chunks)</text>
+  <text x="724" y="187" font-size="12" fill="#5b6675">+ complete context (big chunks)</text>
+  <text x="724" y="204" font-size="12" fill="#5b6675">= about 3× more tokens per answer</text>
+
+  <text x="30" y="488" font-size="12" fill="#5b6675">Real retrieval output from 1_tour.py: the parent ranked #2, found through its child at rank 2.</text>
+</svg>
