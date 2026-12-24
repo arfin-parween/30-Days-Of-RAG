@@ -4,5 +4,8 @@
   "zentrova_travel_policy.pdf": {"department": "finance", "status": "current", "updated": "2026-01-15"},
   "zentrova_it_help.html": {"department": "it", "status": "current", "updated": "2026-11-20"},
   "zentrova_engineering_guide.md": {"department": "engineering", "status": "current", "updated": "2026-10-05"},
-  "zentrova_travel_policy_2024.md": {"department": "finance", "status": "archived", "updated": "2024-03-01"}
+  "zentrova_travel_policy_2024.md": {"department": "finance", "status": "archived", "updated": "2024-03-01"},
+  "zentrova_offices.html": {"department": "facilities", "status": "current", "updated": "2026-11-02"},
+  "zentrova_hardware.md": {"department": "it", "status": "current", "updated": "2026-09-15"},
+  "zentrova_training_catalogue.pdf": {"department": "people", "status": "current", "updated": "2026-12-01"}
 }

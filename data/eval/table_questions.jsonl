@@ -1,0 +1,30 @@
+{"question": "Who is the office manager in Porto?", "type": "lookup", "source": "zentrova_offices.html", "row": "Porto", "column": "Office manager", "value": "Inês Carvalho"}
+{"question": "How many desks does the Berlin office have?", "type": "lookup", "source": "zentrova_offices.html", "row": "Berlin", "column": "Desks", "value": "85"}
+{"question": "What time does the London office open?", "type": "lookup", "source": "zentrova_offices.html", "row": "London", "column": "Opening hours", "value": "08:00 to 18:30"}
+{"question": "How many bike spaces are there at the Kraków office?", "type": "lookup", "source": "zentrova_offices.html", "row": "Kraków", "column": "Bike spaces", "value": "25"}
+{"question": "Which country is the Toronto office in?", "type": "lookup", "source": "zentrova_offices.html", "row": "Toronto", "column": "Country", "value": "Canada"}
+{"question": "Until when is the Lisbon office open?", "type": "lookup", "source": "zentrova_offices.html", "row": "Lisbon", "column": "Opening hours", "value": "08:00 to 19:00"}
+{"question": "Who runs the Toronto office?", "type": "lookup", "source": "zentrova_offices.html", "row": "Toronto", "column": "Office manager", "value": "Aisha Bello"}
+{"question": "How big is the Porto office, in desks?", "type": "lookup", "source": "zentrova_offices.html", "row": "Porto", "column": "Desks", "value": "38"}
+{"question": "Which laptop do designers get?", "type": "lookup", "source": "zentrova_hardware.md", "row": "Design", "column": "Laptop", "value": "Corvex Pro 16"}
+{"question": "How much memory does a data scientist's laptop have?", "type": "lookup", "source": "zentrova_hardware.md", "row": "Data science", "column": "Memory", "value": "96 GB"}
+{"question": "What screen size is the sales laptop?", "type": "lookup", "source": "zentrova_hardware.md", "row": "Sales", "column": "Screen", "value": "14-inch"}
+{"question": "What second monitor does customer support get?", "type": "lookup", "source": "zentrova_hardware.md", "row": "Customer support", "column": "Second monitor", "value": "24-inch"}
+{"question": "Which laptop does the finance team use?", "type": "lookup", "source": "zentrova_hardware.md", "row": "Finance", "column": "Laptop", "value": "Corvex Air 16"}
+{"question": "How much RAM do engineers get?", "type": "lookup", "source": "zentrova_hardware.md", "row": "Engineering", "column": "Memory", "value": "64 GB"}
+{"question": "What is the budget for a headset?", "type": "lookup", "source": "zentrova_hardware.md", "row": "Headset", "column": "Budget", "value": "150 euros"}
+{"question": "How do I order a webcam?", "type": "lookup", "source": "zentrova_hardware.md", "row": "Webcam", "column": "How to order", "value": "IT desk portal"}
+{"question": "How long is the Kubernetes Fundamentals course?", "type": "lookup", "source": "zentrova_training_catalogue.pdf", "row": "Kubernetes Fundamentals", "column": "Duration", "value": "3 days"}
+{"question": "How much does the Negotiation Skills course cost?", "type": "lookup", "source": "zentrova_training_catalogue.pdf", "row": "Negotiation Skills", "column": "Price", "value": "390 euros"}
+{"question": "Who provides the Advanced SQL course?", "type": "lookup", "source": "zentrova_training_catalogue.pdf", "row": "Advanced SQL", "column": "Provider", "value": "Querycraft"}
+{"question": "Where is Leading Without Authority taught?", "type": "lookup", "source": "zentrova_training_catalogue.pdf", "row": "Leading Without Authority", "column": "Format", "value": "Classroom, Lisbon"}
+{"question": "How long does the Lock the Lab training take?", "type": "lookup", "source": "zentrova_training_catalogue.pdf", "row": "Lock the Lab", "column": "Duration", "value": "45 minutes"}
+{"question": "What does Data Privacy for Engineers cost?", "type": "lookup", "source": "zentrova_training_catalogue.pdf", "row": "Data Privacy for Engineers", "column": "Price", "value": "220 euros"}
+{"question": "Is the Advanced SQL course taught online or in a classroom?", "type": "lookup", "source": "zentrova_training_catalogue.pdf", "row": "Advanced SQL", "column": "Format", "value": "Online"}
+{"question": "Which company runs the Data Privacy for Engineers course?", "type": "lookup", "source": "zentrova_training_catalogue.pdf", "row": "Data Privacy for Engineers", "column": "Provider", "value": "Privara"}
+{"question": "Which office has the most desks?", "type": "whole-table", "source": "zentrova_offices.html", "rows": ["Lisbon", "Berlin", "London", "Porto", "Kraków", "Toronto"], "column": "Desks", "answer": "Lisbon, with 120 desks."}
+{"question": "Which offices are in Portugal?", "type": "whole-table", "source": "zentrova_offices.html", "rows": ["Lisbon", "Berlin", "London", "Porto", "Kraków", "Toronto"], "column": "Country", "answer": "Lisbon and Porto."}
+{"question": "Which roles get a 16-inch laptop?", "type": "whole-table", "source": "zentrova_hardware.md", "rows": ["Engineering", "Design", "Data science", "Sales", "Customer support", "People team", "Finance"], "column": "Screen", "answer": "Engineering, Design, Data science and Finance."}
+{"question": "Which accessories are ordered through the IT desk portal?", "type": "whole-table", "source": "zentrova_hardware.md", "rows": ["Headset", "Webcam", "Laptop bag", "Keyboard and mouse"], "column": "How to order", "answer": "The headset and the webcam."}
+{"question": "Which courses are classroom courses?", "type": "whole-table", "source": "zentrova_training_catalogue.pdf", "rows": ["Lock the Lab", "Kubernetes Fundamentals", "Negotiation Skills", "Data Privacy for Engineers", "Leading Without Authority", "Advanced SQL"], "column": "Format", "answer": "Kubernetes Fundamentals (Berlin) and Leading Without Authority (Lisbon)."}
+{"question": "What is the cheapest paid course?", "type": "whole-table", "source": "zentrova_training_catalogue.pdf", "rows": ["Lock the Lab", "Kubernetes Fundamentals", "Negotiation Skills", "Data Privacy for Engineers", "Leading Without Authority", "Advanced SQL"], "column": "Price", "answer": "Advanced SQL, at 180 euros."}

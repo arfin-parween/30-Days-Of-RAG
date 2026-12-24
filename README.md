@@ -83,7 +83,7 @@ You do not need a machine learning background.
 | 16 | [Citations and Source Attribution](16_Day_Citations_and_Source_Attribution/README.md) | ✅ |
 | 17 | [Evaluating RAG (Metrics and LLM-as-Judge)](17_Day_Evaluating_RAG/README.md) | ✅ |
 | 18 | [Conversational RAG](18_Day_Conversational_RAG/README.md) | ✅ |
-| 19 | Structured Outputs and Tables | 🔜 |
+| 19 | [Structured Outputs and Tables](19_Day_Structured_Outputs_and_Tables/README.md) | ✅ |
 | 20 | Multimodal RAG | 🔜 |
 | 21 | Review: Ask My Docs v2 with a Scorecard | 🔜 |
 | | **Week 4: Advanced and Production** | |
@@ -117,11 +117,13 @@ You do not need a machine learning background.
 ├── 16_Day_Citations_and_Source_Attribution/
 ├── 17_Day_Evaluating_RAG/
 ├── 18_Day_Conversational_RAG/
+├── 19_Day_Structured_Outputs_and_Tables/
 ├── assets/                       # banner, diagrams, scripts that generate the visuals
 ├── data/                         # sample documents (Markdown, PDF, HTML) used across the course
 │   ├── archive/                  # an outdated policy, for the filtering lesson (Day 9)
 │   ├── metadata/                 # catalog.json: department, status and date per document
-│   └── eval/                     # eval sets: everyday, exact-term, messy, unanswerable questions; claims; judged answers; conversations
+│   ├── tables/                   # documents with tables: HTML, Markdown and PDF (Day 19)
+│   └── eval/                     # eval sets: everyday, exact-term, messy, unanswerable questions; claims; judged answers; conversations; table questions; structured replies
 ├── community-solutions/          # your exercise solutions, by day
 ├── translations/                 # the course in other languages
 ├── requirements.txt

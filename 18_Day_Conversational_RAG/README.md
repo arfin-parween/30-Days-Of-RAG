@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 18 · Conversational RAG (Follow-ups and Memory)
 
-[← Day 17](../17_Day_Evaluating_RAG/README.md) · [🏠 Home](../README.md) · Day 19 →
+[← Day 17](../17_Day_Evaluating_RAG/README.md) · [🏠 Home](../README.md) · [Day 19 →](../19_Day_Structured_Outputs_and_Tables/README.md)
 
 </div>
 
@@ -322,7 +322,7 @@ Share your solutions in [`community-solutions/day-18/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 17](../17_Day_Evaluating_RAG/README.md) · [🏠 Home](../README.md) · Day 19 (coming soon) →
+[← Day 17](../17_Day_Evaluating_RAG/README.md) · [🏠 Home](../README.md) · [Day 19 →](../19_Day_Structured_Outputs_and_Tables/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 
