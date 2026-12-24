@@ -1,0 +1,101 @@
+"""Score Ask My Docs (Days 6-7).
+
+Two eval files live in data/eval/:
+
+- ask_my_docs_eval.jsonl: questions the documents CAN answer, with the source,
+  the evidence text (checked against retrieval) and, since Day 7, a list of
+  acceptable answers (checked against the LLM's reply).
+- unanswerable.jsonl: questions the documents CANNOT answer. The right reply
+  is the refusal "I don't know based on the documents."
+"""
+
+import json
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+from . import config
+from .chunkers import Chunk
+from .index import Index
+from .loaders import Document
+from .prompt import REFUSAL
+
+ANSWERABLE = config.EVAL_DIR / "ask_my_docs_eval.jsonl"
+UNANSWERABLE = config.EVAL_DIR / "unanswerable.jsonl"
+
+
+def _norm(text: str) -> str:
+    """Lowercase, straight apostrophes, squeezed whitespace."""
+    return re.sub(r"\s+", " ", text.replace("’", "'")).strip().lower()
+
+
+def _read_jsonl(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def load_eval_set(documents: list[Document], path: Path = ANSWERABLE) -> list[dict]:
+    """Read the answerable questions and check every evidence is really in its document."""
+    texts = {d.metadata["source"]: _norm(d.text) for d in documents}
+    items = _read_jsonl(path)
+    for n, item in enumerate(items, start=1):
+        if item["source"] not in texts:
+            raise SystemExit(f"{path.name} item {n}: source {item['source']!r} is not loaded")
+        if _norm(item["evidence"]) not in texts[item["source"]]:
+            raise SystemExit(f"{path.name} item {n}: evidence {item['evidence']!r} is not in {item['source']}")
+    return items
+
+
+def load_unanswerable(path: Path = UNANSWERABLE) -> list[dict]:
+    return _read_jsonl(path)
+
+
+# ------------------------------------------------------------- retrieval
+
+
+def is_hit(chunk: Chunk, item: dict) -> bool:
+    return chunk.source == item["source"] and _norm(item["evidence"]) in _norm(chunk.text)
+
+
+@dataclass
+class RetrievalResult:
+    question: str
+    rank: int | None  # position of the first chunk with the evidence; None = not in the top max_k
+    top_score: float
+
+
+def run_retrieval_eval(items: list[dict], index: Index, max_k: int = 10,
+                       where: dict | None = None) -> list[RetrievalResult]:
+    questions = [i["question"] for i in items]
+    all_hits = index.search_many(questions, max_k, where=where) if where else index.search_many(questions, max_k)
+    results = []
+    for item, hits in zip(items, all_hits):
+        rank = next((r for r, (chunk, _) in enumerate(hits, start=1) if is_hit(chunk, item)), None)
+        results.append(RetrievalResult(item["question"], rank, hits[0][1]))
+    return results
+
+
+def hit_rate(results: list[RetrievalResult], k: int) -> float:
+    return sum(r.rank is not None and r.rank <= k for r in results) / len(results)
+
+
+def mrr(results: list[RetrievalResult]) -> float:
+    return sum(1 / r.rank for r in results if r.rank) / len(results)
+
+
+# --------------------------------------------------------------- answers
+
+
+def is_refusal(answer: str) -> bool:
+    return _norm(REFUSAL).rstrip(".") in _norm(answer)
+
+
+def is_correct(answer: str, accepted: list[str]) -> bool:
+    """True if the answer contains one of the accepted phrases as whole words.
+
+    A deliberately simple check: it can't tell "190" in a right answer from "190"
+    in a wrong one. Day 17 replaces it with an LLM judge.
+    """
+    text = _norm(answer)
+    if is_refusal(text):
+        return False
+    return any(re.search(rf"(?<!\w){re.escape(_norm(a))}(?!\w)", text) for a in accepted)

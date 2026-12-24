@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="Segoe UI, system-ui, -apple-system, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/>
+    </marker>
+  </defs>
+  <rect width="960" height="480" fill="#ffffff"/>
+
+  <text x="30" y="40" font-size="22" font-weight="700" fill="#1f2a37">Filter after the search, or before it?</text>
+  <text x="30" y="66" font-size="14" xml:space="preserve" fill="#5b6675">Q: "How often do I have to change my password?"  ·  filter: department = it  ·  k = 3</text>
+
+  <!-- ============ LEFT: post-filter ============ -->
+  <text x="250" y="106" font-size="16" font-weight="700" fill="#1f2a37" text-anchor="middle">Post-filter</text>
+  <rect x="60" y="122" width="380" height="36" rx="6" fill="#f4f6f9" stroke="#c9d0da"/>
+  <text x="250" y="145" font-size="14" fill="#1f2a37" text-anchor="middle">34 chunks (all documents)</text>
+
+  <line x1="250" y1="158" x2="250" y2="190" stroke="#5b6675" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="262" y="179" font-size="13" fill="#5b6675">1. top 3 of everything</text>
+
+  <rect x="60" y="196" width="380" height="30" rx="6" fill="#e6f8f3" stroke="#00b894" stroke-width="2"/>
+  <text x="74" y="216" font-size="13" fill="#1f2a37">0.767   IT help › Introduction</text>
+  <text x="426" y="216" font-size="12" fill="#00876b" text-anchor="end" font-weight="700">it ✓</text>
+
+  <rect x="60" y="232" width="380" height="30" rx="6" fill="#f4f6f9" stroke="#c9d0da" stroke-dasharray="4 3"/>
+  <text x="74" y="252" font-size="13" fill="#8a94a3">0.680   Handbook › Security</text>
+  <text x="426" y="252" font-size="12" fill="#8a94a3" text-anchor="end">people ✗</text>
+
+  <rect x="60" y="268" width="380" height="30" rx="6" fill="#f4f6f9" stroke="#c9d0da" stroke-dasharray="4 3"/>
+  <text x="74" y="288" font-size="13" fill="#8a94a3">0.651   Handbook › Equipment</text>
+  <text x="426" y="288" font-size="12" fill="#8a94a3" text-anchor="end">people ✗</text>
+
+  <line x1="250" y1="298" x2="250" y2="330" stroke="#5b6675" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="262" y="319" font-size="13" fill="#5b6675">2. throw away what isn't it</text>
+
+  <rect x="60" y="336" width="380" height="44" rx="8" fill="#fff1ea" stroke="#f47230" stroke-width="2"/>
+  <text x="250" y="364" font-size="15" font-weight="700" fill="#1f2a37" text-anchor="middle">1 chunk reaches the LLM</text>
+
+  <!-- ============ RIGHT: pre-filter ============ -->
+  <text x="710" y="106" font-size="16" font-weight="700" fill="#1f2a37" text-anchor="middle">Pre-filter (Chroma where)</text>
+  <rect x="520" y="122" width="380" height="36" rx="6" fill="#f4f6f9" stroke="#c9d0da"/>
+  <text x="710" y="145" font-size="14" fill="#1f2a37" text-anchor="middle">34 chunks (all documents)</text>
+
+  <line x1="710" y1="158" x2="710" y2="190" stroke="#5b6675" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="722" y="179" font-size="13" fill="#5b6675">1. only department = it</text>
+
+  <rect x="520" y="196" width="380" height="30" rx="6" fill="#f4f6f9" stroke="#c9d0da"/>
+  <text x="710" y="216" font-size="13" fill="#1f2a37" text-anchor="middle">4 chunks match</text>
+
+  <line x1="710" y1="226" x2="710" y2="256" stroke="#5b6675" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="722" y="246" font-size="13" fill="#5b6675">2. top 3 of those</text>
+
+  <rect x="520" y="262" width="380" height="30" rx="6" fill="#e6f8f3" stroke="#00b894" stroke-width="2"/>
+  <text x="534" y="282" font-size="13" fill="#1f2a37">0.767   IT help › Introduction</text>
+  <text x="886" y="282" font-size="12" fill="#00876b" text-anchor="end" font-weight="700">it ✓</text>
+  <rect x="520" y="298" width="380" height="30" rx="6" fill="#e6f8f3" stroke="#00b894" stroke-width="2"/>
+  <text x="534" y="318" font-size="13" fill="#1f2a37">0.619   IT help › Reporting a phishing email</text>
+  <text x="886" y="318" font-size="12" fill="#00876b" text-anchor="end" font-weight="700">it ✓</text>
+  <rect x="520" y="334" width="380" height="30" rx="6" fill="#e6f8f3" stroke="#00b894" stroke-width="2"/>
+  <text x="534" y="354" font-size="13" fill="#1f2a37">0.540   IT help › Connecting to the VPN</text>
+  <text x="886" y="354" font-size="12" fill="#00876b" text-anchor="end" font-weight="700">it ✓</text>
+
+  <!-- results line -->
+  <rect x="520" y="392" width="380" height="44" rx="8" fill="#e6f8f3" stroke="#00b894" stroke-width="2"/>
+  <text x="710" y="420" font-size="15" font-weight="700" fill="#1f2a37" text-anchor="middle">3 chunks reach the LLM</text>
+
+  <text x="30" y="464" font-size="13" fill="#5b6675">All 33 eval questions, each with a correct filter: post-filtering returned fewer than 3 chunks for 22 of them; pre-filtering for 0.</text>
+</svg>
