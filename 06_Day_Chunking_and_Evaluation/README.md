@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 6 · Chunking Strategies and Your First Eval Set
 
-[← Day 5](../05_Day_Loading_Documents/README.md) · [🏠 Home](../README.md) · Day 7 →
+[← Day 5](../05_Day_Loading_Documents/README.md) · [🏠 Home](../README.md) · [Day 7 →](../07_Day_Review_Ask_My_Docs_v1/README.md)
 
 </div>
 
@@ -285,7 +285,7 @@ Share your solutions in [`community-solutions/day-06/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 5](../05_Day_Loading_Documents/README.md) · [🏠 Home](../README.md) · Day 7 (coming soon) →
+[← Day 5](../05_Day_Loading_Documents/README.md) · [🏠 Home](../README.md) · [Day 7: Ask My Docs v1 →](../07_Day_Review_Ask_My_Docs_v1/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 

@@ -69,7 +69,7 @@ You do not need a machine learning background.
 | 04 | [Your First RAG Pipeline](04_Day_Your_First_RAG_Pipeline/README.md) | ✅ |
 | 05 | [Loading Documents (PDF, HTML, Markdown)](05_Day_Loading_Documents/README.md) | ✅ |
 | 06 | [Chunking Strategies and Your First Eval Set](06_Day_Chunking_and_Evaluation/README.md) | ✅ |
-| 07 | Review: Ask My Docs v1 | 🔜 |
+| 07 | [Review: Ask My Docs v1](07_Day_Review_Ask_My_Docs_v1/README.md) | ✅ |
 | | **Week 2: Better Retrieval** | |
 | 08 | Vector Databases | 🔜 |
 | 09 | Metadata and Filtering | 🔜 |
@@ -109,6 +109,7 @@ You do not need a machine learning background.
 ├── 04_Day_Your_First_RAG_Pipeline/
 ├── 05_Day_Loading_Documents/
 ├── 06_Day_Chunking_and_Evaluation/
+├── 07_Day_Review_Ask_My_Docs_v1/ # Week 1 as one package, plus the full scorecard
 ├── assets/                       # banner, diagrams, scripts that generate the visuals
 ├── data/                         # sample documents (Markdown, PDF, HTML) used across the course
 │   └── eval/                     # the evaluation set: questions + the text that answers them
