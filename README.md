@@ -71,13 +71,13 @@ You do not need a machine learning background.
 | 06 | [Chunking Strategies and Your First Eval Set](06_Day_Chunking_and_Evaluation/README.md) | ✅ |
 | 07 | [Review: Ask My Docs v1](07_Day_Review_Ask_My_Docs_v1/README.md) | ✅ |
 | | **Week 2: Better Retrieval** | |
-| 08 | Vector Databases | 🔜 |
-| 09 | Metadata and Filtering | 🔜 |
-| 10 | Hybrid Search (BM25 + Vectors) | 🔜 |
-| 11 | Rerankers | 🔜 |
-| 12 | Query Rewriting, Multi-Query and HyDE | 🔜 |
-| 13 | Parent-Document and Contextual Retrieval | 🔜 |
-| 14 | Review: Comparing Retrieval Strategies | 🔜 |
+| 08 | [Vector Databases](08_Day_Vector_Databases/README.md) | ✅ |
+| 09 | [Metadata and Filtering](09_Day_Metadata_and_Filtering/README.md) | ✅ |
+| 10 | [Hybrid Search (BM25 + Vectors)](10_Day_Hybrid_Search/README.md) | ✅ |
+| 11 | [Rerankers](11_Day_Rerankers/README.md) | ✅ |
+| 12 | [Query Rewriting, Multi-Query and HyDE](12_Day_Query_Rewriting/README.md) | ✅ |
+| 13 | [Parent-Document and Contextual Retrieval](13_Day_Parent_and_Contextual_Retrieval/README.md) | ✅ |
+| 14 | [Review: Comparing Retrieval Strategies](14_Day_Review_Retrieval_Strategies/README.md) | ✅ |
 | | **Week 3: Generation and Evaluation** | |
 | 15 | Grounded Prompts and Saying "I Don't Know" | 🔜 |
 | 16 | Citations and Source Attribution | 🔜 |
@@ -110,9 +110,14 @@ You do not need a machine learning background.
 ├── 05_Day_Loading_Documents/
 ├── 06_Day_Chunking_and_Evaluation/
 ├── 07_Day_Review_Ask_My_Docs_v1/ # Week 1 as one package, plus the full scorecard
+├── 08_Day_Vector_Databases/
+├── ...
+├── 14_Day_Review_Retrieval_Strategies/ # Week 2 scorecard: every retrieval technique, measured
 ├── assets/                       # banner, diagrams, scripts that generate the visuals
 ├── data/                         # sample documents (Markdown, PDF, HTML) used across the course
-│   └── eval/                     # the evaluation set: questions + the text that answers them
+│   ├── archive/                  # an outdated policy, for the filtering lesson (Day 9)
+│   ├── metadata/                 # catalog.json: department, status and date per document
+│   └── eval/                     # three eval sets: everyday, exact-term and messy questions
 ├── community-solutions/          # your exercise solutions, by day
 ├── translations/                 # the course in other languages
 ├── requirements.txt
