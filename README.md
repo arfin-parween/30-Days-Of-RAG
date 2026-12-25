@@ -87,7 +87,7 @@ You do not need a machine learning background.
 | 20 | [Multimodal RAG](20_Day_Multimodal_RAG/README.md) | ✅ |
 | 21 | [Review: Ask My Docs v2 with a Scorecard](21_Day_Review_Ask_My_Docs_v2/README.md) | ✅ |
 | | **Week 4: Advanced and Production** | |
-| 22 | RAG with LangChain and LlamaIndex | 🔜 |
+| 22 | [RAG with LangChain and LlamaIndex](22_Day_RAG_with_LangChain_and_LlamaIndex/README.md) | ✅ |
 | 23 | GraphRAG and Knowledge Graphs | 🔜 |
 | 24 | Agentic RAG | 🔜 |
 | 25 | RAG over MCP | 🔜 |
@@ -120,6 +120,7 @@ You do not need a machine learning background.
 ├── 19_Day_Structured_Outputs_and_Tables/
 ├── 20_Day_Multimodal_RAG/
 ├── 21_Day_Review_Ask_My_Docs_v2/ # Week 3 scorecard and regression gate: every eval set in one run
+├── 22_Day_RAG_with_LangChain_and_LlamaIndex/ # its own requirements.txt: the two frameworks
 ├── assets/                       # banner, diagrams, scripts that generate the visuals
 ├── data/                         # sample documents (Markdown, PDF, HTML) used across the course
 │   ├── archive/                  # an outdated policy, for the filtering lesson (Day 9)

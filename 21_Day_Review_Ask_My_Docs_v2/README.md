@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 21 · Review: Ask My Docs v2 with a Scorecard
 
-[← Day 20](../20_Day_Multimodal_RAG/README.md) · [🏠 Home](../README.md) · Day 22 →
+[← Day 20](../20_Day_Multimodal_RAG/README.md) · [🏠 Home](../README.md) · [Day 22 →](../22_Day_RAG_with_LangChain_and_LlamaIndex/README.md)
 
 </div>
 
@@ -343,7 +343,7 @@ Share it in [`community-solutions/day-21/<your-username>/`](../community-solutio
 
 <div align="center">
 
-[← Day 20](../20_Day_Multimodal_RAG/README.md) · [🏠 Home](../README.md) · Day 22 (coming soon) →
+[← Day 20](../20_Day_Multimodal_RAG/README.md) · [🏠 Home](../README.md) · [Day 22 →](../22_Day_RAG_with_LangChain_and_LlamaIndex/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 

@@ -1,0 +1,8 @@
+# Day 22 only: the two frameworks, on top of the course's requirements.txt.
+# Tested with langchain-core 1.7.7, langchain-text-splitters 1.1.3, langchain-openai 1.7.4,
+# llama-index-core 0.14.25 and llama-index-llms-openai-like 0.8.1.
+langchain-core>=1.0
+langchain-text-splitters>=1.0
+langchain-openai>=1.0
+llama-index-core>=0.14
+llama-index-llms-openai-like>=0.8

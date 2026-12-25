@@ -10,3 +10,6 @@ beautifulsoup4>=4.12
 
 # Week 2: better retrieval (Days 8-14).
 chromadb>=1.0
+
+# Week 4: Day 22 adds LangChain and LlamaIndex, in its own file:
+#   pip install -r 22_Day_RAG_with_LangChain_and_LlamaIndex/requirements.txt
