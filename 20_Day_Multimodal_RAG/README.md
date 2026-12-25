@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 20 · Multimodal RAG (Images, Diagrams and Scans)
 
-[← Day 19](../19_Day_Structured_Outputs_and_Tables/README.md) · [🏠 Home](../README.md) · Day 21 →
+[← Day 19](../19_Day_Structured_Outputs_and_Tables/README.md) · [🏠 Home](../README.md) · [Day 21 →](../21_Day_Review_Ask_My_Docs_v2/README.md)
 
 </div>
 
@@ -299,7 +299,7 @@ Share your solutions in [`community-solutions/day-20/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 19](../19_Day_Structured_Outputs_and_Tables/README.md) · [🏠 Home](../README.md) · Day 21 (coming soon) →
+[← Day 19](../19_Day_Structured_Outputs_and_Tables/README.md) · [🏠 Home](../README.md) · [Day 21 →](../21_Day_Review_Ask_My_Docs_v2/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 

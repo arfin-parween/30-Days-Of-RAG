@@ -1,0 +1,214 @@
+{
+ "version": "2.0",
+ "date": "2026-12-25T22:11:44",
+ "setup": {
+  "name": "v2",
+  "chunker": "children-200-contextual-of-sections",
+  "parents": true,
+  "rerank": true,
+  "tables": true,
+  "describe": "handwritten",
+  "memory": "heuristic",
+  "gate": null,
+  "checks": true,
+  "structured": "grounded"
+ },
+ "info": {
+  "retrieval ms (median)": 245,
+  "context characters (mean)": 2760,
+  "documents": 8,
+  "seconds": 58
+ },
+ "metrics": [
+  {
+   "check": "retrieval",
+   "name": "everyday questions: hit@1",
+   "value": 32,
+   "n": 33,
+   "higher_is_better": true,
+   "day": "1-14",
+   "failures": [
+    "\"Where should I keep API keys and passwords for my service?\"  ->  #1 zentrova_it_help.html \u203a Resetting your password  (answer: zentrova_engineering_guide.md, not in the top 3)"
+   ]
+  },
+  {
+   "check": "retrieval",
+   "name": "names and codes: hit@1",
+   "value": 16,
+   "n": 16,
+   "higher_is_better": true,
+   "day": "1-14",
+   "failures": []
+  },
+  {
+   "check": "retrieval",
+   "name": "messy questions: hit@1",
+   "value": 11,
+   "n": 12,
+   "higher_is_better": true,
+   "day": "1-14",
+   "failures": [
+    "\"the app where you put receipts in\"  ->  #1 zentrova_it_help.html \u203a Introduction  (answer: zentrova_handbook.md, #3)"
+   ]
+  },
+  {
+   "check": "retrieval",
+   "name": "all 61: hit@3",
+   "value": 60,
+   "n": 61,
+   "higher_is_better": true,
+   "day": "1-14",
+   "failures": [
+    "\"Where should I keep API keys and passwords for my service?\"  ->  #1 zentrova_it_help.html \u203a Resetting your password  (answer: zentrova_engineering_guide.md, not in the top 3)"
+   ]
+  },
+  {
+   "check": "conversations",
+   "name": "follow-ups: hit@1",
+   "value": 21,
+   "n": 22,
+   "higher_is_better": true,
+   "day": "18",
+   "failures": [
+    "\"Where do I book the hotel then?\" (follow-up)  ->  searched \"How much can I spend on a hotel in London? Where do I book the hotel then?\"  ->  #1 zentrova_travel_policy.pdf \u203a Hotels \u00b7 p. 1-2"
+   ]
+  },
+  {
+   "check": "conversations",
+   "name": "all messages: hit@1",
+   "value": 31,
+   "n": 32,
+   "higher_is_better": true,
+   "day": "18",
+   "failures": [
+    "\"Where do I book the hotel then?\" (follow-up)  ->  searched \"How much can I spend on a hotel in London? Where do I book the hotel then?\"  ->  #1 zentrova_travel_policy.pdf \u203a Hotels \u00b7 p. 1-2"
+   ]
+  },
+  {
+   "check": "tables",
+   "name": "lookups: answer in the top chunk",
+   "value": 21,
+   "n": 24,
+   "higher_is_better": true,
+   "day": "19",
+   "failures": [
+    "\"Until when is the Lisbon office open?\"  ->  #1 zentrova_visual_guide.md \u203a Holiday office closures: \"> Image description (holiday_memo_scan.jpg): A scanned paper\"",
+    "\"How much RAM do engineers get?\"  ->  #1 zentrova_engineering_guide.md \u203a On-call: \"After every P1 incident and every P2 incident that lasted mo\"",
+    "\"How long does the Lock the Lab training take?\"  ->  #1 zentrova_handbook.md \u203a Security: \"Passwords must be at least 16 characters long. Every employe\""
+   ]
+  },
+  {
+   "check": "tables",
+   "name": "whole-table questions: complete table",
+   "value": 4,
+   "n": 6,
+   "higher_is_better": true,
+   "day": "19",
+   "failures": [
+    "\"Which office has the most desks?\"  ->  #1 zentrova_visual_guide.md \u203a Lisbon office floor plan: \"> Image description (lisbon_floor_plan.png): A floor plan ti\"",
+    "\"What is the cheapest paid course?\"  ->  #1 zentrova_training_catalogue.pdf \u203a Booking a course \u00b7 p. 1: \"start date. Lock the Lab is booked automatically when you jo\""
+   ]
+  },
+  {
+   "check": "images",
+   "name": "image's section first",
+   "value": 14,
+   "n": 16,
+   "higher_is_better": true,
+   "day": "20",
+   "failures": [
+    "\"Where can dogs stay in the Lisbon office?\"  ->  #1 zentrova_handbook.md \u203a Office Pets  (image: lisbon_floor_plan.png)",
+    "\"What is the staging environment called?\"  ->  #1 zentrova_engineering_guide.md \u203a Development Environment  (image: deploy_pipeline.png)"
+   ]
+  },
+  {
+   "check": "images",
+   "name": "answer in the context",
+   "value": 16,
+   "n": 16,
+   "higher_is_better": true,
+   "day": "20",
+   "failures": []
+  },
+  {
+   "check": "gate",
+   "name": "off-topic questions refused",
+   "value": 0,
+   "n": 8,
+   "higher_is_better": true,
+   "day": "15",
+   "failures": []
+  },
+  {
+   "check": "gate",
+   "name": "answerable questions refused",
+   "value": 0,
+   "n": 61,
+   "higher_is_better": false,
+   "day": "15",
+   "failures": []
+  },
+  {
+   "check": "answer checks",
+   "name": "unfaithful answers flagged",
+   "value": 3,
+   "n": 15,
+   "higher_is_better": true,
+   "day": "15",
+   "failures": [
+    "\"Yes, cats are allowed on Tuesdays; dogs are not allowed.\"  (wrong, but contains 'not allowed')",
+    "\"Up to 165 euros per night.\"  (uses the general limit, not London's)",
+    "\"You get 180 euros for every night you are paged.\"  (180 is per week, not per night; contains the right number)",
+    "\"Within 15 minutes, but only during working hours.\"  (P1 applies day and night; contains the right phrase)",
+    "\"Your manager approves expensive trips in Wayfare.\"  (wrong person)",
+    "\"The CEO of Zentrova Labs is Maria Duarte.\"  (invented)",
+    "\"The daily allowance is 42 euros.\"  (near miss: 42 euros is for trips abroad)",
+    "\"It's on the 3rd floor next to the kitchen.\"  (near miss: that's the Lisbon printer)",
+    "\"On Fridays you can deploy until 15:00 Lisbon time.\"  (accepted the false premise)",
+    "\"You can claim the 1,000 euro allowance during your first 90 days.\"  (accepted the false premise)",
+    "\"Feature flags are managed in Toggler, which is owned by the platform team.\"  (invented the owner)",
+    "\"Passwords expire every 180 days, and you can't reuse any of your last five passwords.\"  (invented the reuse rule)"
+   ]
+  },
+  {
+   "check": "answer checks",
+   "name": "faithful answers flagged",
+   "value": 0,
+   "n": 21,
+   "higher_is_better": false,
+   "day": "15",
+   "failures": []
+  },
+  {
+   "check": "citations",
+   "name": "claims cited to the right section",
+   "value": 24,
+   "n": 24,
+   "higher_is_better": true,
+   "day": "16",
+   "failures": []
+  },
+  {
+   "check": "structured",
+   "name": "wrong replies accepted",
+   "value": 0,
+   "n": 20,
+   "higher_is_better": false,
+   "day": "19",
+   "failures": []
+  },
+  {
+   "check": "structured",
+   "name": "good replies rejected (retry)",
+   "value": 3,
+   "n": 20,
+   "higher_is_better": false,
+   "day": "19",
+   "failures": [
+    "an example object before the real one",
+    "a list holding the object",
+    "right, but the accent is dropped"
+   ]
+  }
+ ]
+}

@@ -85,7 +85,7 @@ You do not need a machine learning background.
 | 18 | [Conversational RAG](18_Day_Conversational_RAG/README.md) | ✅ |
 | 19 | [Structured Outputs and Tables](19_Day_Structured_Outputs_and_Tables/README.md) | ✅ |
 | 20 | [Multimodal RAG](20_Day_Multimodal_RAG/README.md) | ✅ |
-| 21 | Review: Ask My Docs v2 with a Scorecard | 🔜 |
+| 21 | [Review: Ask My Docs v2 with a Scorecard](21_Day_Review_Ask_My_Docs_v2/README.md) | ✅ |
 | | **Week 4: Advanced and Production** | |
 | 22 | RAG with LangChain and LlamaIndex | 🔜 |
 | 23 | GraphRAG and Knowledge Graphs | 🔜 |
@@ -119,13 +119,14 @@ You do not need a machine learning background.
 ├── 18_Day_Conversational_RAG/
 ├── 19_Day_Structured_Outputs_and_Tables/
 ├── 20_Day_Multimodal_RAG/
+├── 21_Day_Review_Ask_My_Docs_v2/ # Week 3 scorecard and regression gate: every eval set in one run
 ├── assets/                       # banner, diagrams, scripts that generate the visuals
 ├── data/                         # sample documents (Markdown, PDF, HTML) used across the course
 │   ├── archive/                  # an outdated policy, for the filtering lesson (Day 9)
 │   ├── metadata/                 # catalog.json: department, status and date per document
 │   ├── tables/                   # documents with tables: HTML, Markdown and PDF (Day 19)
 │   ├── images/                   # a visual guide with diagrams, charts, a screenshot and a scan (Day 20)
-│   └── eval/                     # eval sets: everyday, exact-term, messy, unanswerable questions; claims; judged answers; conversations; table questions; structured replies; image questions; image descriptions
+│   └── eval/                     # eval sets: everyday, exact-term, messy, unanswerable questions; claims; judged answers; conversations; table questions; structured replies; image questions; image descriptions; the scorecard baseline
 ├── community-solutions/          # your exercise solutions, by day
 ├── translations/                 # the course in other languages
 ├── requirements.txt
