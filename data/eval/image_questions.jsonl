@@ -1,0 +1,16 @@
+{"question": "Where can dogs stay in the Lisbon office?", "image": "lisbon_floor_plan.png", "answer": "Dog corner"}
+{"question": "How many people fit in the Tejo meeting room?", "image": "lisbon_floor_plan.png", "answer": "8 seats"}
+{"question": "How many phone booths does the Lisbon office have?", "image": "lisbon_floor_plan.png", "answer": "phone booths (4)"}
+{"question": "What is the staging environment called?", "image": "deploy_pipeline.png", "answer": "Rehearsal"}
+{"question": "How long do the smoke tests run before the canary?", "image": "deploy_pipeline.png", "answer": "10 minutes"}
+{"question": "Which month had the most IT tickets?", "image": "it_tickets_chart.png", "answer": "September"}
+{"question": "How many IT tickets were opened in October?", "image": "it_tickets_chart.png", "answer": "October: 290"}
+{"question": "Why were there so many IT tickets in September?", "image": "it_tickets_chart.png", "answer": "laptop refresh"}
+{"question": "Which protocol does the Tunnelo VPN client use?", "image": "tunnelo_screenshot.png", "answer": "WireGuard"}
+{"question": "Is the kill switch turned on in Tunnelo?", "image": "tunnelo_screenshot.png", "answer": "checked"}
+{"question": "When are the Lisbon and Porto offices closed over the holidays?", "image": "holiday_memo_scan.jpg", "answer": "24 December to 1 January"}
+{"question": "Who signed the holiday closure memo?", "image": "holiday_memo_scan.jpg", "answer": "Marta Sousa"}
+{"question": "By when do I have to collect equipment before the holiday closure?", "image": "holiday_memo_scan.jpg", "answer": "before 20 December"}
+{"question": "Who leads the payments team?", "image": "org_chart.png", "answer": "Daniel Ferreira"}
+{"question": "Who is the CTO?", "image": "org_chart.png", "answer": "Rui Matos"}
+{"question": "What severity is a high-impact incident that isn't urgent?", "image": "severity_matrix.png", "answer": "high impact and not urgent: P2"}

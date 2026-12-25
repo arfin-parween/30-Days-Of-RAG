@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 19 · Structured Outputs and Tables
 
-[← Day 18](../18_Day_Conversational_RAG/README.md) · [🏠 Home](../README.md) · Day 20 →
+[← Day 18](../18_Day_Conversational_RAG/README.md) · [🏠 Home](../README.md) · [Day 20 →](../20_Day_Multimodal_RAG/README.md)
 
 </div>
 
@@ -356,7 +356,7 @@ Share your solutions in [`community-solutions/day-19/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 18](../18_Day_Conversational_RAG/README.md) · [🏠 Home](../README.md) · Day 20 (coming soon) →
+[← Day 18](../18_Day_Conversational_RAG/README.md) · [🏠 Home](../README.md) · [Day 20 →](../20_Day_Multimodal_RAG/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 

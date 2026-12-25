@@ -84,7 +84,7 @@ You do not need a machine learning background.
 | 17 | [Evaluating RAG (Metrics and LLM-as-Judge)](17_Day_Evaluating_RAG/README.md) | ✅ |
 | 18 | [Conversational RAG](18_Day_Conversational_RAG/README.md) | ✅ |
 | 19 | [Structured Outputs and Tables](19_Day_Structured_Outputs_and_Tables/README.md) | ✅ |
-| 20 | Multimodal RAG | 🔜 |
+| 20 | [Multimodal RAG](20_Day_Multimodal_RAG/README.md) | ✅ |
 | 21 | Review: Ask My Docs v2 with a Scorecard | 🔜 |
 | | **Week 4: Advanced and Production** | |
 | 22 | RAG with LangChain and LlamaIndex | 🔜 |
@@ -118,12 +118,14 @@ You do not need a machine learning background.
 ├── 17_Day_Evaluating_RAG/
 ├── 18_Day_Conversational_RAG/
 ├── 19_Day_Structured_Outputs_and_Tables/
+├── 20_Day_Multimodal_RAG/
 ├── assets/                       # banner, diagrams, scripts that generate the visuals
 ├── data/                         # sample documents (Markdown, PDF, HTML) used across the course
 │   ├── archive/                  # an outdated policy, for the filtering lesson (Day 9)
 │   ├── metadata/                 # catalog.json: department, status and date per document
 │   ├── tables/                   # documents with tables: HTML, Markdown and PDF (Day 19)
-│   └── eval/                     # eval sets: everyday, exact-term, messy, unanswerable questions; claims; judged answers; conversations; table questions; structured replies
+│   ├── images/                   # a visual guide with diagrams, charts, a screenshot and a scan (Day 20)
+│   └── eval/                     # eval sets: everyday, exact-term, messy, unanswerable questions; claims; judged answers; conversations; table questions; structured replies; image questions; image descriptions
 ├── community-solutions/          # your exercise solutions, by day
 ├── translations/                 # the course in other languages
 ├── requirements.txt
