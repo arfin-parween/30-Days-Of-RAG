@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 23 · GraphRAG and Knowledge Graphs
 
-[← Day 22](../22_Day_RAG_with_LangChain_and_LlamaIndex/README.md) · [🏠 Home](../README.md) · Day 24 →
+[← Day 22](../22_Day_RAG_with_LangChain_and_LlamaIndex/README.md) · [🏠 Home](../README.md) · [Day 24 →](../24_Day_Agentic_RAG/README.md)
 
 </div>
 
@@ -350,7 +350,7 @@ Share your solutions in [`community-solutions/day-23/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 22](../22_Day_RAG_with_LangChain_and_LlamaIndex/README.md) · [🏠 Home](../README.md) · Day 24 (coming soon) →
+[← Day 22](../22_Day_RAG_with_LangChain_and_LlamaIndex/README.md) · [🏠 Home](../README.md) · [Day 24 →](../24_Day_Agentic_RAG/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 

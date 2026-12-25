@@ -1,0 +1,17 @@
+{"question": "Who do I tell if I want to bring my dog to the Lisbon office?", "plan": [["search", "bringing a dog to the office"], ["search", "Lisbon office manager"]]}
+{"question": "Who do I tell if I bring a guest to the Berlin office?", "plan": [["search", "bringing a guest to another office"], ["search", "Berlin office manager"]]}
+{"question": "Within how many days must I claim my new keyboard and mouse?", "plan": [["search", "keyboard and mouse"], ["search", "Ledgerly expense deadline"]]}
+{"question": "How much is covered for meals on a business trip abroad?", "plan": [["search", "meals on business trips abroad"], ["search", "meals expenses limit per day"]]}
+{"question": "Which protocol does the VPN I must use in hotels use?", "plan": [["search", "VPN on hotel Wi-Fi"], ["search", "Tunnelo protocol"]]}
+{"question": "If I book the classroom course in Berlin, how much of my yearly learning budget is left?", "plan": [["search", "classroom course in Berlin price"], ["search", "yearly learning budget"], ["calculate", "1150 - 1100"]]}
+{"question": "Which office does the person who signed the holiday closure memo manage?", "plan": [["search", "holiday closure memo signed by"], ["search", "Marta Sousa office manager"]]}
+{"question": "What is the hotel limit in the city where the Kubernetes course is taught?", "plan": [["search", "Kubernetes course city"], ["search", "Berlin hotel limit"]]}
+{"question": "How many desks does the office where Leading Without Authority is taught have?", "plan": [["search", "Leading Without Authority course"], ["search", "Lisbon office desks"]]}
+{"question": "Is the production freeze longer than the holiday closure of the Lisbon office?", "plan": [["search", "production freeze dates"], ["search", "Lisbon office holiday closure dates"]]}
+{"question": "What is the response target for an incident with high impact that isn't urgent?", "plan": [["search", "incident severity high impact not urgent"], ["search", "P2 response target"]]}
+{"question": "In the office where dogs are welcome, where is the dog corner?", "plan": [["search", "office where dogs are welcome"], ["search", "Lisbon floor plan dog corner"]]}
+{"question": "Who provides the security training every new employee must complete within 14 days?", "plan": [["search", "security training for new employees"], ["search", "Lock the Lab course provider"]]}
+{"question": "Which internal tools and apps does Zentrova use?", "plan": [["graph", "tools"]]}
+{"question": "Which people are named in the documents?", "plan": [["graph", "people"]]}
+{"question": "What do the documents say about Lisbon?", "plan": [["graph", "Lisbon"], ["search", "Lisbon"]]}
+{"question": "What is the security team responsible for?", "plan": [["graph", "Security team"], ["search", "security team"]]}
