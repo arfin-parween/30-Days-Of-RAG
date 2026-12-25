@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 25 · RAG over MCP
 
-[← Day 24](../24_Day_Agentic_RAG/README.md) · [🏠 Home](../README.md) · Day 26 →
+[← Day 24](../24_Day_Agentic_RAG/README.md) · [🏠 Home](../README.md) · [Day 26 →](../26_Day_Caching_Latency_and_Cost/README.md)
 
 </div>
 
@@ -316,7 +316,7 @@ Share your solutions in [`community-solutions/day-25/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 24](../24_Day_Agentic_RAG/README.md) · [🏠 Home](../README.md) · Day 26 (coming soon) →
+[← Day 24](../24_Day_Agentic_RAG/README.md) · [🏠 Home](../README.md) · [Day 26 →](../26_Day_Caching_Latency_and_Cost/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 
