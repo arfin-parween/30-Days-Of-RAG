@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 26 · Caching, Latency and Cost
 
-[← Day 25](../25_Day_RAG_over_MCP/README.md) · [🏠 Home](../README.md) · Day 27 →
+[← Day 25](../25_Day_RAG_over_MCP/README.md) · [🏠 Home](../README.md) · [Day 27 →](../27_Day_Observability_and_Tracing/README.md)
 
 </div>
 
@@ -318,7 +318,7 @@ Share your solutions in [`community-solutions/day-26/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 25](../25_Day_RAG_over_MCP/README.md) · [🏠 Home](../README.md) · Day 27 (coming soon) →
+[← Day 25](../25_Day_RAG_over_MCP/README.md) · [🏠 Home](../README.md) · [Day 27 →](../27_Day_Observability_and_Tracing/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 

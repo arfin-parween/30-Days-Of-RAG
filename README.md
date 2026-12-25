@@ -92,7 +92,7 @@ You do not need a machine learning background.
 | 24 | [Agentic RAG](24_Day_Agentic_RAG/README.md) | ✅ |
 | 25 | [RAG over MCP](25_Day_RAG_over_MCP/README.md) | ✅ |
 | 26 | [Caching, Latency and Cost](26_Day_Caching_Latency_and_Cost/README.md) | ✅ |
-| 27 | Observability and Tracing | 🔜 |
+| 27 | [Observability and Tracing](27_Day_Observability_and_Tracing/README.md) | ✅ |
 | 28 | RAG Security: Prompt Injection and Access Control | 🔜 |
 | 29 | Deploying Your RAG App | 🔜 |
 | 30 | Capstone and What to Learn Next | 🔜 |
@@ -125,6 +125,7 @@ You do not need a machine learning background.
 ├── 24_Day_Agentic_RAG/
 ├── 25_Day_RAG_over_MCP/         # its own requirements.txt: the MCP Python SDK
 ├── 26_Day_Caching_Latency_and_Cost/
+├── 27_Day_Observability_and_Tracing/
 ├── assets/                       # banner, diagrams, scripts that generate the visuals
 ├── data/                         # sample documents (Markdown, PDF, HTML) used across the course
 │   ├── archive/                  # an outdated policy, for the filtering lesson (Day 9)
