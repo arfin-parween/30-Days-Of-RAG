@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 22 · RAG with LangChain and LlamaIndex
 
-[← Day 21](../21_Day_Review_Ask_My_Docs_v2/README.md) · [🏠 Home](../README.md) · Day 23 →
+[← Day 21](../21_Day_Review_Ask_My_Docs_v2/README.md) · [🏠 Home](../README.md) · [Day 23 →](../23_Day_GraphRAG_and_Knowledge_Graphs/README.md)
 
 </div>
 
@@ -322,7 +322,7 @@ Share your solutions in [`community-solutions/day-22/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 21](../21_Day_Review_Ask_My_Docs_v2/README.md) · [🏠 Home](../README.md) · Day 23 (coming soon) →
+[← Day 21](../21_Day_Review_Ask_My_Docs_v2/README.md) · [🏠 Home](../README.md) · [Day 23 →](../23_Day_GraphRAG_and_Knowledge_Graphs/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 

@@ -88,7 +88,7 @@ You do not need a machine learning background.
 | 21 | [Review: Ask My Docs v2 with a Scorecard](21_Day_Review_Ask_My_Docs_v2/README.md) | ✅ |
 | | **Week 4: Advanced and Production** | |
 | 22 | [RAG with LangChain and LlamaIndex](22_Day_RAG_with_LangChain_and_LlamaIndex/README.md) | ✅ |
-| 23 | GraphRAG and Knowledge Graphs | 🔜 |
+| 23 | [GraphRAG and Knowledge Graphs](23_Day_GraphRAG_and_Knowledge_Graphs/README.md) | ✅ |
 | 24 | Agentic RAG | 🔜 |
 | 25 | RAG over MCP | 🔜 |
 | 26 | Caching, Latency and Cost | 🔜 |
@@ -121,13 +121,15 @@ You do not need a machine learning background.
 ├── 20_Day_Multimodal_RAG/
 ├── 21_Day_Review_Ask_My_Docs_v2/ # Week 3 scorecard and regression gate: every eval set in one run
 ├── 22_Day_RAG_with_LangChain_and_LlamaIndex/ # its own requirements.txt: the two frameworks
+├── 23_Day_GraphRAG_and_Knowledge_Graphs/
 ├── assets/                       # banner, diagrams, scripts that generate the visuals
 ├── data/                         # sample documents (Markdown, PDF, HTML) used across the course
 │   ├── archive/                  # an outdated policy, for the filtering lesson (Day 9)
 │   ├── metadata/                 # catalog.json: department, status and date per document
 │   ├── tables/                   # documents with tables: HTML, Markdown and PDF (Day 19)
 │   ├── images/                   # a visual guide with diagrams, charts, a screenshot and a scan (Day 20)
-│   └── eval/                     # eval sets: everyday, exact-term, messy, unanswerable questions; claims; judged answers; conversations; table questions; structured replies; image questions; image descriptions; the scorecard baseline
+│   ├── graph/                    # a handwritten knowledge graph of the documents: entities and triples (Day 23)
+│   └── eval/                     # eval sets: everyday, exact-term, messy, unanswerable questions; claims; judged answers; conversations; table questions; structured replies; image questions; image descriptions; the scorecard baseline; multi-hop and global questions
 ├── community-solutions/          # your exercise solutions, by day
 ├── translations/                 # the course in other languages
 ├── requirements.txt
