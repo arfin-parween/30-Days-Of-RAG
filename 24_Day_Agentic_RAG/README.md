@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 24 · Agentic RAG
 
-[← Day 23](../23_Day_GraphRAG_and_Knowledge_Graphs/README.md) · [🏠 Home](../README.md) · Day 25 →
+[← Day 23](../23_Day_GraphRAG_and_Knowledge_Graphs/README.md) · [🏠 Home](../README.md) · [Day 25 →](../25_Day_RAG_over_MCP/README.md)
 
 </div>
 
@@ -310,7 +310,7 @@ Share your solutions in [`community-solutions/day-24/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 23](../23_Day_GraphRAG_and_Knowledge_Graphs/README.md) · [🏠 Home](../README.md) · Day 25 (coming soon) →
+[← Day 23](../23_Day_GraphRAG_and_Knowledge_Graphs/README.md) · [🏠 Home](../README.md) · [Day 25 →](../25_Day_RAG_over_MCP/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 

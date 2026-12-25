@@ -1,0 +1,4 @@
+# Day 25 only: the official MCP Python SDK, on top of the course's requirements.txt.
+# Tested with mcp 2.3.0. Version 2 renamed FastMCP to MCPServer; code written for mcp 1.x
+# (from mcp.server.fastmcp import FastMCP) needs the changes in the SDK's migration guide.
+mcp>=2.3,<3

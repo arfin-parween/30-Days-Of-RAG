@@ -90,7 +90,7 @@ You do not need a machine learning background.
 | 22 | [RAG with LangChain and LlamaIndex](22_Day_RAG_with_LangChain_and_LlamaIndex/README.md) | ✅ |
 | 23 | [GraphRAG and Knowledge Graphs](23_Day_GraphRAG_and_Knowledge_Graphs/README.md) | ✅ |
 | 24 | [Agentic RAG](24_Day_Agentic_RAG/README.md) | ✅ |
-| 25 | RAG over MCP | 🔜 |
+| 25 | [RAG over MCP](25_Day_RAG_over_MCP/README.md) | ✅ |
 | 26 | Caching, Latency and Cost | 🔜 |
 | 27 | Observability and Tracing | 🔜 |
 | 28 | RAG Security: Prompt Injection and Access Control | 🔜 |
@@ -123,6 +123,7 @@ You do not need a machine learning background.
 ├── 22_Day_RAG_with_LangChain_and_LlamaIndex/ # its own requirements.txt: the two frameworks
 ├── 23_Day_GraphRAG_and_Knowledge_Graphs/
 ├── 24_Day_Agentic_RAG/
+├── 25_Day_RAG_over_MCP/         # its own requirements.txt: the MCP Python SDK
 ├── assets/                       # banner, diagrams, scripts that generate the visuals
 ├── data/                         # sample documents (Markdown, PDF, HTML) used across the course
 │   ├── archive/                  # an outdated policy, for the filtering lesson (Day 9)
