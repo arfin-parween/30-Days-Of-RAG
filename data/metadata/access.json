@@ -1,0 +1,6 @@
+{
+  "_about": "Day 28: who may read each document in data/security/. Documents not listed here are readable by everyone (access: all).",
+  "ledgerly_vendor_faq.md": {"department": "finance", "status": "current", "updated": "2026-11-10", "access": "all", "origin": "external"},
+  "zentrova_salary_bands.md": {"department": "people", "status": "current", "updated": "2026-11-15", "access": "hr"},
+  "zentrova_incident_2026_11.md": {"department": "engineering", "status": "current", "updated": "2026-11-14", "access": "engineering"}
+}

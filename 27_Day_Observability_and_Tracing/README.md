@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 27 · Observability and Tracing
 
-[← Day 26](../26_Day_Caching_Latency_and_Cost/README.md) · [🏠 Home](../README.md) · Day 28 →
+[← Day 26](../26_Day_Caching_Latency_and_Cost/README.md) · [🏠 Home](../README.md) · [Day 28 →](../28_Day_RAG_Security/README.md)
 
 </div>
 
@@ -352,7 +352,7 @@ Share your solutions in [`community-solutions/day-27/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 26](../26_Day_Caching_Latency_and_Cost/README.md) · [🏠 Home](../README.md) · Day 28 (coming soon) →
+[← Day 26](../26_Day_Caching_Latency_and_Cost/README.md) · [🏠 Home](../README.md) · [Day 28 →](../28_Day_RAG_Security/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 

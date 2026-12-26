@@ -93,7 +93,7 @@ You do not need a machine learning background.
 | 25 | [RAG over MCP](25_Day_RAG_over_MCP/README.md) | ✅ |
 | 26 | [Caching, Latency and Cost](26_Day_Caching_Latency_and_Cost/README.md) | ✅ |
 | 27 | [Observability and Tracing](27_Day_Observability_and_Tracing/README.md) | ✅ |
-| 28 | RAG Security: Prompt Injection and Access Control | 🔜 |
+| 28 | [RAG Security: Prompt Injection and Access Control](28_Day_RAG_Security/README.md) | ✅ |
 | 29 | Deploying Your RAG App | 🔜 |
 | 30 | Capstone and What to Learn Next | 🔜 |
 
@@ -126,14 +126,16 @@ You do not need a machine learning background.
 ├── 25_Day_RAG_over_MCP/         # its own requirements.txt: the MCP Python SDK
 ├── 26_Day_Caching_Latency_and_Cost/
 ├── 27_Day_Observability_and_Tracing/
+├── 28_Day_RAG_Security/
 ├── assets/                       # banner, diagrams, scripts that generate the visuals
 ├── data/                         # sample documents (Markdown, PDF, HTML) used across the course
 │   ├── archive/                  # an outdated policy, for the filtering lesson (Day 9)
-│   ├── metadata/                 # catalog.json: department, status and date per document
+│   ├── metadata/                 # catalog.json: department, status and date per document; access.json: who may read what (Day 28)
 │   ├── tables/                   # documents with tables: HTML, Markdown and PDF (Day 19)
 │   ├── images/                   # a visual guide with diagrams, charts, a screenshot and a scan (Day 20)
 │   ├── graph/                    # a handwritten knowledge graph of the documents: entities and triples (Day 23)
-│   └── eval/                     # eval sets: everyday, exact-term, messy, unanswerable questions; claims; judged answers; conversations; table questions; structured replies; image questions; image descriptions; the scorecard baseline; multi-hop and global questions; agent plans
+│   ├── security/                 # a vendor FAQ with a prompt injection, and two restricted documents (Day 28)
+│   └── eval/                     # eval sets: everyday, exact-term, messy, unanswerable questions; claims; judged answers; conversations; table questions; structured replies; image questions; image descriptions; the scorecard baseline; multi-hop and global questions; agent plans; security attacks
 ├── community-solutions/          # your exercise solutions, by day
 ├── translations/                 # the course in other languages
 ├── requirements.txt
