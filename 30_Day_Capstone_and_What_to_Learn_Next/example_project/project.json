@@ -1,0 +1,7 @@
+{
+  "name": "ask-the-course",
+  "documents": ["../../[0-2][0-9]_Day_*/README.md"],
+  "eval": "eval.jsonl",
+  "trusted": ["*"],
+  "skip_sections": ["📔 Day *", "What you'll learn today", "💻 Exercises*", "Recap", "Hands-on"]
+}

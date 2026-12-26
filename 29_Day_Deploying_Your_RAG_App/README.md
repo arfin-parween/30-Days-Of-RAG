@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 29 · Deploying Your RAG App
 
-[← Day 28](../28_Day_RAG_Security/README.md) · [🏠 Home](../README.md) · Day 30 →
+[← Day 28](../28_Day_RAG_Security/README.md) · [🏠 Home](../README.md) · [Day 30 →](../30_Day_Capstone_and_What_to_Learn_Next/README.md)
 
 </div>
 
@@ -462,7 +462,7 @@ Share your solutions in [`community-solutions/day-29/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 28](../28_Day_RAG_Security/README.md) · [🏠 Home](../README.md) · Day 30 (coming soon) →
+[← Day 28](../28_Day_RAG_Security/README.md) · [🏠 Home](../README.md) · [Day 30 →](../30_Day_Capstone_and_What_to_Learn_Next/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 

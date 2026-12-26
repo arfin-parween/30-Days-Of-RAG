@@ -95,9 +95,9 @@ You do not need a machine learning background.
 | 27 | [Observability and Tracing](27_Day_Observability_and_Tracing/README.md) | ✅ |
 | 28 | [RAG Security: Prompt Injection and Access Control](28_Day_RAG_Security/README.md) | ✅ |
 | 29 | [Deploying Your RAG App](29_Day_Deploying_Your_RAG_App/README.md) | ✅ |
-| 30 | Capstone and What to Learn Next | 🔜 |
+| 30 | [Capstone and What to Learn Next](30_Day_Capstone_and_What_to_Learn_Next/README.md) | ✅ |
 
-✅ published · 🔜 coming soon. Watch the repo (**Watch → Custom → Releases**) to get notified when new days go live.
+✅ All 30 days are published. Finished? Build [your capstone](30_Day_Capstone_and_What_to_Learn_Next/README.md#your-capstone) and share it in [Discussions](https://github.com/arfin-parween/30-Days-Of-RAG/discussions).
 
 ## Repository structure
 
@@ -128,6 +128,7 @@ You do not need a machine learning background.
 ├── 27_Day_Observability_and_Tracing/
 ├── 28_Day_RAG_Security/
 ├── 29_Day_Deploying_Your_RAG_App/  # its own requirements.txt: FastAPI, uvicorn, pytest
+├── 30_Day_Capstone_and_What_to_Learn_Next/ # Ask My Docs v3.0 on your own documents, and a worked example
 ├── assets/                       # banner, diagrams, scripts that generate the visuals
 ├── data/                         # sample documents (Markdown, PDF, HTML) used across the course
 │   ├── archive/                  # an outdated policy, for the filtering lesson (Day 9)
