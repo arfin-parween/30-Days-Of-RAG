@@ -1,0 +1,60 @@
+# Day 29: run the release checks on every pull request, then build the Docker image.
+# An example, not active here. To use it in your fork, copy it to .github/workflows/:
+#   mkdir -p .github/workflows && cp 29_Day_Deploying_Your_RAG_App/ci/rag-checks.yml .github/workflows/
+# No LLM and no secrets needed: every check runs without a model.
+name: RAG release checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:   # a new push cancels the run for the old one
+  group: rag-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt -r 29_Day_Deploying_Your_RAG_App/requirements.txt
+      - name: Cache the embedding and reranker models
+        uses: actions/cache@v4
+        with:
+          path: .cache/fastembed
+          key: fastembed-${{ hashFiles('29_Day_Deploying_Your_RAG_App/code/ask_my_docs/config.py') }}
+      - name: Quality, security and API checks
+        run: python 29_Day_Deploying_Your_RAG_App/code/4_release_checks.py
+        env:
+          PYTHONIOENCODING: utf-8
+          HF_HUB_DISABLE_PROGRESS_BARS: "1"
+
+  image:
+    needs: checks   # no image unless every check passed
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: docker build -f 29_Day_Deploying_Your_RAG_App/Dockerfile -t ask-my-docs:${{ github.sha }} .
+      - name: Start it and wait for /ready
+        run: |
+          docker run -d --name ask-my-docs -p 8000:8000 -e ASK_MY_DOCS_TOKENS="ci-token-1234:employee" ask-my-docs:${{ github.sha }}
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/ready && exit 0; sleep 2; done
+          docker logs ask-my-docs; exit 1
+      - name: A search through the container
+        run: |
+          curl -sf -X POST http://127.0.0.1:8000/search \
+            -H "Authorization: Bearer ci-token-1234" -H "Content-Type: application/json" \
+            -d '{"question": "Can I bring my dog to the office?"}'

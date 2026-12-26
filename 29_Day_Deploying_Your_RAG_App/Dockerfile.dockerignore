@@ -1,0 +1,11 @@
+# Used by `docker build -f 29_Day_Deploying_Your_RAG_App/Dockerfile .` (BuildKit reads the
+# ignore file next to the Dockerfile). Everything is left out, then only what the image needs
+# is let back in: secrets (.env), caches, git history and the other days never reach the image.
+*
+!requirements.txt
+!data/
+!29_Day_Deploying_Your_RAG_App/requirements.txt
+!29_Day_Deploying_Your_RAG_App/code/
+29_Day_Deploying_Your_RAG_App/code/tests/
+**/__pycache__/
+**/*.pyc

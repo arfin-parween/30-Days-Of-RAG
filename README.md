@@ -94,7 +94,7 @@ You do not need a machine learning background.
 | 26 | [Caching, Latency and Cost](26_Day_Caching_Latency_and_Cost/README.md) | ✅ |
 | 27 | [Observability and Tracing](27_Day_Observability_and_Tracing/README.md) | ✅ |
 | 28 | [RAG Security: Prompt Injection and Access Control](28_Day_RAG_Security/README.md) | ✅ |
-| 29 | Deploying Your RAG App | 🔜 |
+| 29 | [Deploying Your RAG App](29_Day_Deploying_Your_RAG_App/README.md) | ✅ |
 | 30 | Capstone and What to Learn Next | 🔜 |
 
 ✅ published · 🔜 coming soon. Watch the repo (**Watch → Custom → Releases**) to get notified when new days go live.
@@ -127,6 +127,7 @@ You do not need a machine learning background.
 ├── 26_Day_Caching_Latency_and_Cost/
 ├── 27_Day_Observability_and_Tracing/
 ├── 28_Day_RAG_Security/
+├── 29_Day_Deploying_Your_RAG_App/  # its own requirements.txt: FastAPI, uvicorn, pytest
 ├── assets/                       # banner, diagrams, scripts that generate the visuals
 ├── data/                         # sample documents (Markdown, PDF, HTML) used across the course
 │   ├── archive/                  # an outdated policy, for the filtering lesson (Day 9)

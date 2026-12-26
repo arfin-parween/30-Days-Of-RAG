@@ -2,7 +2,7 @@
 
 # 30 Days of RAG: Day 28 · RAG Security: Prompt Injection and Access Control
 
-[← Day 27](../27_Day_Observability_and_Tracing/README.md) · [🏠 Home](../README.md) · Day 29 →
+[← Day 27](../27_Day_Observability_and_Tracing/README.md) · [🏠 Home](../README.md) · [Day 29 →](../29_Day_Deploying_Your_RAG_App/README.md)
 
 </div>
 
@@ -360,7 +360,7 @@ Share your solutions in [`community-solutions/day-28/<your-username>/`](../commu
 
 <div align="center">
 
-[← Day 27](../27_Day_Observability_and_Tracing/README.md) · [🏠 Home](../README.md) · Day 29 (coming soon) →
+[← Day 27](../27_Day_Observability_and_Tracing/README.md) · [🏠 Home](../README.md) · [Day 29 →](../29_Day_Deploying_Your_RAG_App/README.md)
 
 ⭐ If this helped, star the repo so others can find it.
 

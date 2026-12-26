@@ -15,3 +15,5 @@ chromadb>=1.0
 #   pip install -r 22_Day_RAG_with_LangChain_and_LlamaIndex/requirements.txt
 # Day 25 adds the MCP Python SDK, in its own file:
 #   pip install -r 25_Day_RAG_over_MCP/requirements.txt
+# Day 29 adds FastAPI, uvicorn and pytest, in its own file:
+#   pip install -r 29_Day_Deploying_Your_RAG_App/requirements.txt
