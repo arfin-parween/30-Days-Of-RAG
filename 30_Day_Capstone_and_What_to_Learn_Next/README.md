@@ -125,6 +125,8 @@ Day 7's mini-project said: *to point the scorecard at your own files, change `DA
 | `trusted` | optional: sources **you** wrote. They're still scanned for prompt injection and the findings are reported, but nothing is quarantined |
 | `skip_sections` | optional: Markdown sections (`## ` headings) to leave out, such as a table of contents |
 
+If several files answer the same question, you can write `"source": ["a.md", "b.md"]` in `eval.jsonl`. Both files must be loaded. At least one must contain the evidence. A hit still needs a chunk from a listed file that contains the evidence. A single name like `"source": "a.md"` works as before.
+
 Each document gets a source name that's unique in the project (two `README.md` files in different folders stay apart), and its images keep their alt text (Day 20's `alt` mode; describe them with your vision LLM for more).
 
 [`2_my_project.py`](code/2_my_project.py) does the rest:
@@ -218,7 +220,7 @@ Not every change helped every question: *"Should I use LangChain or write my own
 
 The 9 remaining misses aren't all retrieval failures:
 
-- **The eval might be wrong.** *"Can I skip the LLM call when nothing relevant is found?"* finds Day 7's section *Can a score threshold catch unanswerable questions?* A reader would accept that answer: it's where the course first tried exactly that. The eval accepts one section per question. Either add a second accepted source, or make the question more specific.
+- **The eval might be wrong.** *"Can I skip the LLM call when nothing relevant is found?"* finds Day 7's section *Can a score threshold catch unanswerable questions?* A reader would accept that answer: it's where the course first tried exactly that. The example lists only Day 15. To accept both lessons, list both sources and choose evidence they share, or make the question more specific.
 - **Neighbour sections.** *"How do I make single table rows searchable?"* finds the section right next to the one with the evidence. Both are about rows. Parent sections (Day 13) could be bigger, or the question is ambiguous.
 - **Real misses.** *"How do I search small precise chunks but still give the LLM the whole section?"* finds Day 9's filtering section, not Day 13's parent-document retrieval. The question describes the technique without naming it, which is exactly what Day 12's query rewriting was for. Try it on this project (an exercise).
 
@@ -319,7 +321,7 @@ You've built every part of a RAG system by hand, so you can read anything below 
 ### Level 1
 
 1. Run `check` on the example project with `--k 5`. Which misses become hits, and what would a bigger `k` cost the LLM (Day 26)?
-2. Add a second accepted source to the eval format for questions with two right answers, such as the relevance gate question, and update `is_hit`.
+2. List both Day 7 and Day 15 as sources for the relevance gate question. Run `check` with the original evidence, then try the shorter phrase `don't call the LLM at all` that both lessons use. What changes in the scorecard?
 3. Make the scanner ignore zero-width joiners inside emoji sequences, and add a test that the 🧑‍⚖️ emoji isn't flagged while a lone zero-width space still is.
 
 ### Level 2
