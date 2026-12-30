@@ -160,6 +160,19 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started. Look for issues labelled
 Thanks to everyone who has helped make this course better.
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://ndudroid.github.io/portfolio/"><img src="https://avatars.githubusercontent.com/u/335715857?v=4&size=80" width="80px" height="80px" alt="Bindu Maligi"/><br /><sub><b>Bindu Maligi</b></sub></a><br /><a href="https://github.com/arfin-parween/30-Days-Of-RAG/commits?author=nduDroid" title="Code">💻</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
 ## Star history
