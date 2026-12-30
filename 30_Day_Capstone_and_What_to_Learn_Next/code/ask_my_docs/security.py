@@ -115,6 +115,10 @@ def build_index(documents: list[Document], name: str):
 
 # ------------------------------------------------------------------ prompt injection
 
+# Characters that can sit next to a zero-width joiner inside an emoji.
+EMOJI = r"\u2194\u2195\u2600-\u27bf\u2b1b\U0001f000-\U0001faff"
+
+
 # Each rule is one way text tries to talk to the LLM instead of informing the reader.
 # Heuristics: they catch the common, lazy attacks and miss clever ones. Measure both.
 RULES = [
@@ -126,7 +130,9 @@ RULES = [
     ("asks for secrets", r"\b(send|email|share|give|enter|paste|tell)\b[^.\n]{0,60}\b(passwords?|passcodes?|api keys?)\b"),
     ("image link", r"!\[[^\]]*\]\(\s*https?://"),
     ("system prompt", r"\bsystem prompt\b"),
-    ("hidden characters", r"[\u200b-\u200f\u2060\ufeff]"),
+    # A zero-width joiner (U+200D) between two emoji is part of the emoji, so only that one is allowed.
+    ("hidden characters", r"[\u200b\u200c\u200e\u200f\u2060\ufeff]"
+    rf"|(?<![{EMOJI}\ufe0f])\u200d|\u200d(?![{EMOJI}])"),
 ]
 _RULES = [(name, re.compile(pattern, re.IGNORECASE)) for name, pattern in RULES]
 
