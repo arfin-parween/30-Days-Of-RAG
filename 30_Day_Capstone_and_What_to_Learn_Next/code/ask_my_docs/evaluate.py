@@ -37,14 +37,24 @@ def _read_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def _sources(item: dict) -> list[str]:
+    source = item["source"]
+    return [source] if isinstance(source, str) else source
+
+
 def load_eval_set(documents: list[Document], path: Path = ANSWERABLE) -> list[dict]:
-    """Read the answerable questions and check every evidence is really in its document."""
+    """Check that all named sources exist and at least one contains the evidence."""
     texts = {d.metadata["source"]: _norm(d.text) for d in documents}
     items = _read_jsonl(path)
     for n, item in enumerate(items, start=1):
-        if item["source"] not in texts:
-            raise SystemExit(f"{path.name} item {n}: source {item['source']!r} is not loaded")
-        if _norm(item["evidence"]) not in texts[item["source"]]:
+        sources = _sources(item)
+        if not isinstance(sources, list) or not sources or not all(isinstance(s, str) for s in sources):
+            raise SystemExit(f"{path.name} item {n}: source must be a file name or a non-empty list of file names")
+        for name in sources:
+            if name not in texts:
+                raise SystemExit(f"{path.name} item {n}: source {name!r} is not loaded")
+        evidence = _norm(item["evidence"])
+        if not any(evidence in texts[name] for name in sources):
             raise SystemExit(f"{path.name} item {n}: evidence {item['evidence']!r} is not in {item['source']}")
     return items
 
@@ -57,7 +67,7 @@ def load_unanswerable(path: Path = UNANSWERABLE) -> list[dict]:
 
 
 def is_hit(chunk: Chunk, item: dict) -> bool:
-    return chunk.source == item["source"] and _norm(item["evidence"]) in _norm(chunk.text)
+    return chunk.source in _sources(item) and _norm(item["evidence"]) in _norm(chunk.text)
 
 
 @dataclass
