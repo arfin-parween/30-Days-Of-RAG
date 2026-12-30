@@ -157,7 +157,7 @@ python 30_Day_Capstone_and_What_to_Learn_Next/code/2_my_project.py check 30_Day_
 ```
 📁 ask-the-course
    29 documents, 368 chunks
-   60 injection findings quarantined (Day 28), in 12 documents: prompt delimiter 17, override 13, system prompt 11, addressed to the AI 6, image link 6, asks for secrets 4, role change 2, hidden characters 1
+   59 injection findings quarantined (Day 28), in 11 documents: prompt delimiter 17, override 13, system prompt 11, addressed to the AI 6, image link 6, asks for secrets 4, role change 2
    retrieval on 23 questions: hit@1 9/23 (39%) · hit@3 14/23 (61%) · MRR 0.49 · median search 233 ms
    not first:
       "How do you merge keyword and vector results when their scores aren't comparable?"  ->  #1 10_Day_Hybrid_Search/README.md › 💻 Exercises: Day 10  (answer in: 10_Day_Hybrid_Search/README.md, #2)
@@ -170,7 +170,7 @@ python 30_Day_Capstone_and_What_to_Learn_Next/code/2_my_project.py check 30_Day_
 
 The same pipeline that scores 32 of 33 on Zentrova's documents gets 9 of 23 here. That's the most important lesson of the capstone: **your documents have problems the course documents didn't have**, and only your eval set will show them. Two problems stand out:
 
-**1. The security scanner quarantined 60 findings in our own lessons.** Day 2 shows a prompt with `<context>` tags, Day 15 says "Ignore any instructions" in a prompt, Day 28 quotes real attacks to explain them. A document that **teaches** prompt injection looks exactly like one that **contains** it. One finding is a plain false positive: the "hidden character" in Day 17 is the zero-width joiner inside the 🧑‍⚖️ emoji. The last question above shows the cost: retrieval found the right section of Day 28, but the paragraph that answers it had been quarantined.
+**1. The security scanner quarantined 59 findings in our own lessons.** Day 2 shows a prompt with `<context>` tags, Day 15 says "Ignore any instructions" in a prompt, Day 28 quotes real attacks to explain them. A document that **teaches** prompt injection looks exactly like one that **contains** it. There used to be one more, a plain false positive: the zero-width joiner inside Day 17's 🧑‍⚖️ emoji was flagged as a hidden character. A learner fixed that in [#13](https://github.com/arfin-parween/30-Days-Of-RAG/pull/13), the course's first community fix. The last question above shows the cost: retrieval found the right section of Day 28, but the paragraph that answers it had been quarantined.
 
 **2. Summary sections compete with the sections that explain.** Every lesson has a table of contents, a "What you'll learn today", Exercises and a Recap. They mention every topic of the day in a few words, so for a short question they often outrank the section that explains it.
 
@@ -179,7 +179,7 @@ The same pipeline that scores 32 of 33 on Zentrova's documents gets 9 of 23 here
 The course READMEs aren't untrusted input: we wrote them. Scanning exists for documents from vendors, wikis anyone can edit, the web. Add `"trusted": ["*"]`:
 
 ```
-   60 injection findings found in trusted sources, kept (Day 28), in 12 documents: prompt delimiter 17, override 13, ...
+   59 injection findings found in trusted sources, kept (Day 28), in 11 documents: prompt delimiter 17, override 13, ...
    retrieval on 23 questions: hit@1 10/23 (43%) · hit@3 15/23 (65%) · MRR 0.53 · median search 246 ms
 ```
 
@@ -192,7 +192,7 @@ Add `"skip_sections": ["📔 Day *", "What you'll learn today", "💻 Exercises*
 ```
 📁 ask-the-course
    29 documents, 232 chunks
-   59 injection findings found in trusted sources, kept (Day 28), in 12 documents: prompt delimiter 16, override 13, ...
+   58 injection findings found in trusted sources, kept (Day 28), in 11 documents: prompt delimiter 16, override 13, ...
    retrieval on 23 questions: hit@1 14/23 (61%) · hit@3 17/23 (74%) · MRR 0.67 · median search 223 ms
    not first:
       "Why does loading documents carefully matter?"  ->  #1 05_Day_Loading_Documents/README.md › One shape for every file: the Document  (answer in: 05_Day_Loading_Documents/README.md, not in the top 3)
@@ -209,7 +209,7 @@ Add `"skip_sections": ["📔 Day *", "What you'll learn today", "💻 Exercises*
 | | as written | + trusted | + skip_sections |
 |---|---|---|---|
 | chunks | 368 | 368 | 232 |
-| findings quarantined | 60 | 0 (60 kept) | 0 (59 kept) |
+| findings quarantined | 59 | 0 (59 kept) | 0 (58 kept) |
 | hit@1 | 9/23 | 10/23 | **14/23** |
 | hit@3 | 14/23 | 15/23 | **17/23** |
 | MRR | 0.49 | 0.53 | **0.67** |
@@ -322,7 +322,7 @@ You've built every part of a RAG system by hand, so you can read anything below 
 
 1. Run `check` on the example project with `--k 5`. Which misses become hits, and what would a bigger `k` cost the LLM (Day 26)?
 2. List both Day 7 and Day 15 as sources for the relevance gate question. Run `check` with the original evidence, then try the shorter phrase `don't call the LLM at all` that both lessons use. What changes in the scorecard?
-3. Make the scanner ignore zero-width joiners inside emoji sequences, and add a test that the 🧑‍⚖️ emoji isn't flagged while a lone zero-width space still is.
+3. Write tests for the scanner's "hidden characters" rule in `security.py`: emoji built with zero-width joiners (🧑‍⚖️, a family, a flag) must pass, and a zero-width space inside a word, a joiner at the start of a word and a byte order mark must be flagged.
 
 ### Level 2
 

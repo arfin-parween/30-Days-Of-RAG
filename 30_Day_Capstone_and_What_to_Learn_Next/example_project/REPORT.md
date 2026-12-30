@@ -7,12 +7,12 @@ Retrieval measured with Ask My Docs v3.0 (30 Days of RAG): hybrid search, a rera
 | documents | 29 |
 | chunks | 232 |
 | injection findings quarantined | 0 |
-| injection findings kept (trusted sources) | 59 |
+| injection findings kept (trusted sources) | 58 |
 | eval questions | 23 |
 | hit@1 | 14/23 (61%) |
 | hit@3 | 17/23 (74%) |
 | MRR | 0.67 |
-| median search time | 223 ms (your machine) |
+| median search time | 211 ms (your machine) |
 
 ## Questions where the right section wasn't first
 
