@@ -20,6 +20,15 @@
         "test",
         "doc"
       ]
+    },
+    {
+      "login": "nduDroid",
+      "name": "Bindu Maligi",
+      "avatar_url": "https://avatars.githubusercontent.com/u/335715857?v=4",
+      "profile": "https://ndudroid.github.io/portfolio/",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "commitType": "docs",
