@@ -166,6 +166,7 @@ Thanks to everyone who has helped make this course better.
   <tbody>
     <tr>
       <td align="center" valign="top" width="14.28%"><a href="https://github.com/shumaimai"><img src="https://avatars.githubusercontent.com/u/172192585?v=4&size=80" width="80px" height="80px" alt="shumaimai"/><br /><sub><b>shumaimai</b></sub></a><br /><a href="https://github.com/arfin-parween/30-Days-Of-RAG/commits?author=shumaimai" title="Code">💻</a> <a href="https://github.com/arfin-parween/30-Days-Of-RAG/commits?author=shumaimai" title="Tests">⚠️</a> <a href="https://github.com/arfin-parween/30-Days-Of-RAG/commits?author=shumaimai" title="Documentation">📖</a></td>
+      <td align="center" valign="top" width="14.28%"><a href="https://ndudroid.github.io/portfolio/"><img src="https://avatars.githubusercontent.com/u/335715857?v=4&size=80" width="80px" height="80px" alt="Bindu Maligi"/><br /><sub><b>Bindu Maligi</b></sub></a><br /><a href="https://github.com/arfin-parween/30-Days-Of-RAG/commits?author=nduDroid" title="Code">💻</a></td>
     </tr>
   </tbody>
 </table>
